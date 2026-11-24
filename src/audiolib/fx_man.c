@@ -446,7 +446,7 @@ int FX_PlayVOC(char* ptr, int pitchoffset, int vol, int left, int right,
    Begin playback of sound data with the given volume and priority.
 ---------------------------------------------------------------------*/
 
-int FX_PlayLoopedVOC(char* ptr, long loopstart, long loopend, int pitchoffset,
+int FX_PlayLoopedVOC(char* ptr, int64_t loopstart, int64_t loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
 					 uint64_t callbackval)
 
@@ -493,7 +493,7 @@ int FX_PlayWAV(char* ptr, int pitchoffset, int vol, int left, int right,
    Begin playback of sound data with the given volume and priority.
 ---------------------------------------------------------------------*/
 
-int FX_PlayLoopedWAV(char* ptr, long loopstart, long loopend, int pitchoffset,
+int FX_PlayLoopedWAV(char* ptr, int64_t loopstart, int64_t loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
 					 uint64_t callbackval)
 

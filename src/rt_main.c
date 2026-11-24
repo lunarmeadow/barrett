@@ -682,7 +682,7 @@ void CheckCommandLineParameters(void)
 			if (numplayers > MAXPLAYERS)
 				Error("Too many players.\n");
 			if (!quiet)
-				printf("Playing %ld player ROTT\n", (long int)numplayers);
+				printf("Playing %d player ROTT\n", (int)numplayers);
 			modemgame = true;
 			if (rottcom->gametype == NETWORK_GAME)
 			{
@@ -712,7 +712,7 @@ void CheckCommandLineParameters(void)
 			timelimitenabled = true;
 			timelimit = ParseNum(_argv[i + 1]);
 			if (!quiet)
-				printf("Time Limit = %ld Seconds\n", (long int)timelimit);
+				printf("Time Limit = %d Seconds\n", (int)timelimit);
 			timelimit *= VBLCOUNTER;
 			break;
 

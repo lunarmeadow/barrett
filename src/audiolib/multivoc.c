@@ -223,7 +223,7 @@ static void MV_Mix(VoiceNode* voice, int buffer)
 {
 	char* start;
 	int length;
-	long voclength;
+	 int64_t voclength;
 	uint64_t position;
 	uint64_t rate;
 	uint64_t FixedPointBufferSize;
@@ -1869,7 +1869,7 @@ int MV_PlayWAV3D(char* ptr, int pitchoffset, int angle, int distance,
    priority.
 ---------------------------------------------------------------------*/
 
-int MV_PlayLoopedWAV(char* ptr, long loopstart, long loopend, int pitchoffset,
+int MV_PlayLoopedWAV(char* ptr, int64_t loopstart, int64_t loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
 					 uint64_t callbackval)
 
@@ -1949,7 +1949,7 @@ int MV_PlayLoopedWAV(char* ptr, long loopstart, long loopend, int pitchoffset,
 		length /= 2;
 	}
 
-	loopend = min(loopend, (long)data->size);
+	loopend = min(loopend, ( int64_t)data->size);
 	absloopend = min(absloopend, length);
 
 	voice->Playing = TRUE;
@@ -1968,7 +1968,7 @@ int MV_PlayLoopedWAV(char* ptr, long loopstart, long loopend, int pitchoffset,
 	voice->LoopEnd = voice->NextBlock + loopend;
 	voice->LoopSize = absloopend - absloopstart;
 
-	if ((loopstart >= (long)data->size) || (loopstart < 0))
+	if ((loopstart >= ( int64_t)data->size) || (loopstart < 0))
 	{
 		voice->LoopStart = NULL;
 		voice->LoopEnd = NULL;
@@ -2052,7 +2052,7 @@ int MV_PlayVOC(char* ptr, int pitchoffset, int vol, int left, int right,
    priority.
 ---------------------------------------------------------------------*/
 
-int MV_PlayLoopedVOC(char* ptr, long loopstart, long loopend, int pitchoffset,
+int MV_PlayLoopedVOC(char* ptr, int64_t loopstart, int64_t loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
 					 uint64_t callbackval)
 

@@ -79,12 +79,12 @@ int FX_SetFrequency(int handle, int frequency);
 
 int FX_PlayVOC(char* ptr, int pitchoffset, int vol, int left, int right,
 			   int priority, uint64_t callbackval);
-int FX_PlayLoopedVOC(char* ptr, long loopstart, long loopend, int pitchoffset,
+int FX_PlayLoopedVOC(char* ptr, int64_t loopstart, int64_t loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
 					 uint64_t callbackval);
 int FX_PlayWAV(char* ptr, int pitchoffset, int vol, int left, int right,
 			   int priority, uint64_t callbackval);
-int FX_PlayLoopedWAV(char* ptr, long loopstart, long loopend, int pitchoffset,
+int FX_PlayLoopedWAV(char* ptr, int64_t loopstart, int64_t loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
 					 uint64_t callbackval);
 int FX_PlayVOC3D(char* ptr, int pitchoffset, int angle, int distance,

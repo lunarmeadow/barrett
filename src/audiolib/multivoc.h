@@ -98,14 +98,14 @@ int MV_PlayWAV(char* ptr, int pitchoffset, int vol, int left, int right,
 			   int priority, uint64_t callbackval);
 int MV_PlayWAV3D(char* ptr, int pitchoffset, int angle, int distance,
 				 int priority, uint64_t callbackval);
-int MV_PlayLoopedWAV(char* ptr, long loopstart, long loopend, int pitchoffset,
+int MV_PlayLoopedWAV(char* ptr, int64_t loopstart, int64_t loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
 					 uint64_t callbackval);
 int MV_PlayVOC3D(char* ptr, int pitchoffset, int angle, int distance,
 				 int priority, uint64_t callbackval);
 int MV_PlayVOC(char* ptr, int pitchoffset, int vol, int left, int right,
 			   int priority, uint64_t callbackval);
-int MV_PlayLoopedVOC(char* ptr, long loopstart, long loopend, int pitchoffset,
+int MV_PlayLoopedVOC(char* ptr, int64_t loopstart, int64_t loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
 					 uint64_t callbackval);
 void MV_CreateVolumeTable(int index, int volume, int MaxVolume);
