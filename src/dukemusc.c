@@ -358,12 +358,12 @@ int MUSIC_GetContext(void)
 	return (music_context);
 } // MUSIC_GetContext
 
-void MUSIC_SetSongTick(unsigned long PositionInTicks)
+void MUSIC_SetSongTick(uint64_t PositionInTicks)
 {
 	musdebug("STUB ... MUSIC_SetSongTick().\n");
 } // MUSIC_SetSongTick
 
-void MUSIC_SetSongTime(unsigned long milliseconds)
+void MUSIC_SetSongTime(uint64_t milliseconds)
 {
 	musdebug("STUB ... MUSIC_SetSongTime().\n");
 } // MUSIC_SetSongTime

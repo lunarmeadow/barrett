@@ -50,7 +50,7 @@ static bool RecordingSemaphore = false;
 // SD_UpdatePlaybackSound - Update playback of a sound in chunks
 //
 //***************************************************************************
-void SD_UpdatePlaybackSound(char** ptr, unsigned long* length)
+void SD_UpdatePlaybackSound(char** ptr, uint64_t* length)
 {
 	if (Playing == false)
 	{

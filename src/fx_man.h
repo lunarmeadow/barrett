@@ -59,7 +59,7 @@ char* FX_ErrorString(int ErrorNumber);
 int FX_SetupCard(fx_device* device);
 int FX_Init(int numvoices, int numchannels, int samplebits, unsigned mixrate);
 int FX_Shutdown(void);
-int FX_SetCallBack(void (*function)(unsigned long));
+int FX_SetCallBack(void (*function)(uint64_t);
 void FX_SetVolume(int volume);
 int FX_GetVolume(void);
 
@@ -78,44 +78,44 @@ int FX_SetPitch(int handle, int pitchoffset);
 int FX_SetFrequency(int handle, int frequency);
 
 int FX_PlayVOC(char* ptr, int pitchoffset, int vol, int left, int right,
-			   int priority, unsigned long callbackval);
+			   int priority, uint64_t callbackval);
 int FX_PlayLoopedVOC(char* ptr, long loopstart, long loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
-					 unsigned long callbackval);
+					 uint64_t callbackval);
 int FX_PlayWAV(char* ptr, int pitchoffset, int vol, int left, int right,
-			   int priority, unsigned long callbackval);
+			   int priority, uint64_t callbackval);
 int FX_PlayLoopedWAV(char* ptr, long loopstart, long loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
-					 unsigned long callbackval);
+					 uint64_t callbackval);
 int FX_PlayVOC3D(char* ptr, int pitchoffset, int angle, int distance,
-				 int priority, unsigned long callbackval);
+				 int priority, uint64_t callbackval);
 int FX_PlayWAV3D(char* ptr, int pitchoffset, int angle, int distance,
-				 int priority, unsigned long callbackval);
-int FX_PlayRaw(char* ptr, unsigned long length, unsigned rate, int pitchoffset,
+				 int priority, uint64_t callbackval);
+int FX_PlayRaw(char* ptr, uint64_t length, unsigned rate, int pitchoffset,
 			   int vol, int left, int right, int priority,
-			   unsigned long callbackval);
-int FX_PlayLoopedRaw(char* ptr, unsigned long length, char* loopstart,
+			   uint64_t callbackval);
+int FX_PlayLoopedRaw(char* ptr, uint64_t length, char* loopstart,
 					 char* loopend, unsigned rate, int pitchoffset, int vol,
 					 int left, int right, int priority,
-					 unsigned long callbackval);
+					 uint64_t callbackval);
 int FX_Pan3D(int handle, int angle, int distance);
 int FX_SoundActive(int handle);
 int FX_SoundsPlaying(void);
 int FX_StopSound(int handle);
 int FX_StopAllSounds(void);
 int FX_StartDemandFeedPlayback(void (*function)(char** ptr,
-												unsigned long* length),
+												uint64_t* length),
 							   int rate, int pitchoffset, int vol, int left,
 							   int right, int priority,
-							   unsigned long callbackval);
+							   uint64_t callbackval);
 int FX_StartRecording(int MixRate, void (*function)(char* ptr, int length));
 void FX_StopRecord(void);
 
 // ROTT Special - SBF
 int FX_PlayVOC3D_ROTT(char* ptr, int size, int pitchoffset, int angle,
-					  int distance, int priority, unsigned long callbackval);
+					  int distance, int priority, uint64_t callbackval);
 int FX_PlayWAV3D_ROTT(char* ptr, int size, int pitchoffset, int angle,
-					  int distance, int priority, unsigned long callbackval);
+					  int distance, int priority, uint64_t callbackval);
 // End ROTT hacks
 
 #endif

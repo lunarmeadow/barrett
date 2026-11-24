@@ -75,7 +75,7 @@ void *Z_Malloc(size_t size, pu_tag tag, void **user)
   while (!(block = malloc(size + HEADER_SIZE)))
   {
     if (!blockbytag[PU_CACHE])
-      Error ("Z_Malloc: Failure trying to allocate %lu bytes", (unsigned long) size);
+      Error ("Z_Malloc: Failure trying to allocate %lu bytes", (uint64_t) size);
     Z_FreeTag(PU_CACHE);
   }
 

@@ -94,7 +94,7 @@ static volatile VoiceNode VoicePool;
 /*static*/ int MV_MixPage = 0;
 static int MV_VoiceHandle = MV_MinVoiceHandle;
 
-static void (*MV_CallBackFunc)(unsigned long) = NULL;
+static void (*MV_CallBackFunc)(uint64_t) = NULL;
 static void (*MV_RecordFunc)(char* ptr, int length) = NULL;
 static void (*MV_MixFunction)(VoiceNode* voice, int buffer);
 
@@ -107,7 +107,7 @@ short* MV_RightVolume;
 int MV_SampleSize = 1;
 int MV_RightChannelOffset;
 
-unsigned long MV_MixPosition;
+uint64_t MV_MixPosition;
 
 int MV_ErrorCode = MV_Ok;
 
@@ -224,9 +224,9 @@ static void MV_Mix(VoiceNode* voice, int buffer)
 	char* start;
 	int length;
 	long voclength;
-	unsigned long position;
-	unsigned long rate;
-	unsigned long FixedPointBufferSize;
+	uint64_t position;
+	uint64_t rate;
+	uint64_t FixedPointBufferSize;
 
 	if ((voice->length == 0) && (voice->GetSound != NULL) &&
 		(voice->GetSound(voice) != KeepPlaying))
@@ -458,7 +458,7 @@ void MV_ServiceVoc(void)
 int leftpage = -1;
 int rightpage = -1;
 
-void MV_ServiceGus(char** ptr, unsigned long* length)
+void MV_ServiceGus(char** ptr, uint64_t* length)
 {
 	if (leftpage == MV_MixPage)
 	{
@@ -471,7 +471,7 @@ void MV_ServiceGus(char** ptr, unsigned long* length)
 	*length = MV_BufferSize;
 }
 
-void MV_ServiceRightGus(char** ptr, unsigned long* length)
+void MV_ServiceRightGus(char** ptr, uint64_t* length)
 {
 	if (rightpage == MV_MixPage)
 	{
@@ -511,8 +511,8 @@ playbackstatus MV_GetNextVOCBlock(VoiceNode* voice)
 	unsigned char* ptr;
 	int blocktype = 0;
 	int lastblocktype = 0;
-	unsigned long blocklength = 0l;
-	unsigned long samplespeed = 0l;
+	uint64_t blocklength = 0l;
+	uint64_t samplespeed = 0l;
 	unsigned int tc = 0;
 	int packtype = 0;
 	int voicemode = 0;
@@ -742,17 +742,17 @@ playbackstatus MV_GetNextVOCBlock(VoiceNode* voice)
 
 		if (voice->LoopEnd != NULL)
 		{
-			if (blocklength > (unsigned long)voice->LoopEnd)
+			if (blocklength > (uint64_t)voice->LoopEnd)
 			{
-				blocklength = (unsigned long)voice->LoopEnd;
+				blocklength = (uint64_t)voice->LoopEnd;
 			}
 			else
 			{
 				voice->LoopEnd = (char*)blocklength;
 			}
 
-			voice->LoopStart = voice->sound + (unsigned long)voice->LoopStart;
-			voice->LoopEnd = voice->sound + (unsigned long)voice->LoopEnd;
+			voice->LoopStart = voice->sound + (uint64_t)voice->LoopStart;
+			voice->LoopEnd = voice->sound + (uint64_t)voice->LoopEnd;
 			voice->LoopSize = voice->LoopEnd - voice->LoopStart;
 		}
 
@@ -977,7 +977,7 @@ int MV_Kill(int handle)
 
 {
 	VoiceNode* voice;
-	unsigned long callbackval;
+	uint64_t callbackval;
 
 	if (!MV_Installed)
 	{
@@ -1134,7 +1134,7 @@ int MV_VoiceAvailable(int priority)
    Sets the pitch for the specified voice.
 ---------------------------------------------------------------------*/
 
-void MV_SetVoicePitch(VoiceNode* voice, unsigned long rate, int pitchoffset)
+void MV_SetVoicePitch(VoiceNode* voice, uint64_t rate, int pitchoffset)
 
 {
 	voice->SamplingRate = rate;
@@ -1680,10 +1680,10 @@ void MV_StopPlayback(void)
 ---------------------------------------------------------------------*/
 
 int MV_StartDemandFeedPlayback(void (*function)(char** ptr,
-												unsigned long* length),
+												uint64_t* length),
 							   int rate, int pitchoffset, int vol, int left,
 							   int right, int priority,
-							   unsigned long callbackval)
+							   uint64_t callbackval)
 
 {
 	VoiceNode* voice;
@@ -1734,9 +1734,9 @@ int MV_StartDemandFeedPlayback(void (*function)(char** ptr,
    priority.
 ---------------------------------------------------------------------*/
 
-int MV_PlayRaw(char* ptr, unsigned long length, unsigned rate, int pitchoffset,
+int MV_PlayRaw(char* ptr, uint64_t length, unsigned rate, int pitchoffset,
 			   int vol, int left, int right, int priority,
-			   unsigned long callbackval)
+			   uint64_t callbackval)
 
 {
 	int status;
@@ -1754,10 +1754,10 @@ int MV_PlayRaw(char* ptr, unsigned long length, unsigned rate, int pitchoffset,
    priority.
 ---------------------------------------------------------------------*/
 
-int MV_PlayLoopedRaw(char* ptr, unsigned long length, char* loopstart,
+int MV_PlayLoopedRaw(char* ptr, uint64_t length, char* loopstart,
 					 char* loopend, unsigned rate, int pitchoffset, int vol,
 					 int left, int right, int priority,
-					 unsigned long callbackval)
+					 uint64_t callbackval)
 
 {
 	VoiceNode* voice;
@@ -1807,7 +1807,7 @@ int MV_PlayLoopedRaw(char* ptr, unsigned long length, char* loopstart,
 ---------------------------------------------------------------------*/
 
 int MV_PlayWAV(char* ptr, int pitchoffset, int vol, int left, int right,
-			   int priority, unsigned long callbackval)
+			   int priority, uint64_t callbackval)
 
 {
 	int status;
@@ -1826,7 +1826,7 @@ int MV_PlayWAV(char* ptr, int pitchoffset, int vol, int left, int right,
 ---------------------------------------------------------------------*/
 
 int MV_PlayWAV3D(char* ptr, int pitchoffset, int angle, int distance,
-				 int priority, unsigned long callbackval)
+				 int priority, uint64_t callbackval)
 
 {
 	int left;
@@ -1871,7 +1871,7 @@ int MV_PlayWAV3D(char* ptr, int pitchoffset, int angle, int distance,
 
 int MV_PlayLoopedWAV(char* ptr, long loopstart, long loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
-					 unsigned long callbackval)
+					 uint64_t callbackval)
 
 {
 	riff_header* riff;
@@ -1990,7 +1990,7 @@ int MV_PlayLoopedWAV(char* ptr, long loopstart, long loopend, int pitchoffset,
 ---------------------------------------------------------------------*/
 
 int MV_PlayVOC3D(char* ptr, int pitchoffset, int angle, int distance,
-				 int priority, unsigned long callbackval)
+				 int priority, uint64_t callbackval)
 
 {
 	int left;
@@ -2034,7 +2034,7 @@ int MV_PlayVOC3D(char* ptr, int pitchoffset, int angle, int distance,
 ---------------------------------------------------------------------*/
 
 int MV_PlayVOC(char* ptr, int pitchoffset, int vol, int left, int right,
-			   int priority, unsigned long callbackval)
+			   int priority, uint64_t callbackval)
 
 {
 	int status;
@@ -2054,7 +2054,7 @@ int MV_PlayVOC(char* ptr, int pitchoffset, int vol, int left, int right,
 
 int MV_PlayLoopedVOC(char* ptr, long loopstart, long loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
-					 unsigned long callbackval)
+					 uint64_t callbackval)
 
 {
 	VoiceNode* voice;
@@ -2257,7 +2257,7 @@ int MV_GetVolume(void)
    Set the function to call when a voice stops.
 ---------------------------------------------------------------------*/
 
-void MV_SetCallBack(void (*function)(unsigned long))
+void MV_SetCallBack(void (*function)(uint64_t))
 
 {
 	MV_CallBackFunc = function;

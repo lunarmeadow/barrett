@@ -98,35 +98,35 @@ typedef struct VoiceNode
 
 	playbackstatus (*GetSound)(struct VoiceNode* voice);
 
-	void (*mix)(unsigned long position, unsigned long rate, const char* start,
-				unsigned long length);
+	void (*mix)(uint64_t position, uint64_t rate, const char* start,
+				uint64_t length);
 
 	char* NextBlock;
 	char* LoopStart;
 	char* LoopEnd;
 	unsigned LoopCount;
-	unsigned long LoopSize;
-	unsigned long BlockLength;
+	uint64_t LoopSize;
+	uint64_t BlockLength;
 
-	unsigned long PitchScale;
-	unsigned long FixedPointBufferSize;
+	uint64_t PitchScale;
+	uint64_t FixedPointBufferSize;
 
 	char* sound;
-	unsigned long length;
-	unsigned long SamplingRate;
-	unsigned long RateScale;
-	unsigned long position;
+	uint64_t length;
+	uint64_t SamplingRate;
+	uint64_t RateScale;
+	uint64_t position;
 	int Playing;
 
 	int handle;
 	int priority;
 
-	void (*DemandFeed)(char** ptr, unsigned long* length);
+	void (*DemandFeed)(char** ptr, uint64_t* length);
 
 	short* LeftVolume;
 	short* RightVolume;
 
-	unsigned long callbackval;
+	uint64_t callbackval;
 
 } VoiceNode;
 
@@ -214,36 +214,36 @@ static short* MV_GetVolumeTable(int vol);
 
 static void MV_SetVoiceMixMode(VoiceNode* voice);
 
-static void MV_SetVoicePitch(VoiceNode* voice, unsigned long rate,
+static void MV_SetVoicePitch(VoiceNode* voice, uint64_t rate,
 							 int pitchoffset);
 static void MV_CalcVolume(int MaxLevel);
 static void MV_CalcPanTable(void);
 
 void ClearBuffer_DW(void* ptr, unsigned data, int length);
 
-void MV_Mix8BitMono(unsigned long position, unsigned long rate,
-					const char* start, unsigned long length);
+void MV_Mix8BitMono(uint64_t position, uint64_t rate,
+					const char* start, uint64_t length);
 
-void MV_Mix8BitStereo(unsigned long position, unsigned long rate,
-					  const char* start, unsigned long length);
+void MV_Mix8BitStereo(uint64_t position, uint64_t rate,
+					  const char* start, uint64_t length);
 
-void MV_Mix16BitMono(unsigned long position, unsigned long rate,
-					 const char* start, unsigned long length);
+void MV_Mix16BitMono(uint64_t position, uint64_t rate,
+					 const char* start, uint64_t length);
 
-void MV_Mix16BitStereo(unsigned long position, unsigned long rate,
-					   const char* start, unsigned long length);
+void MV_Mix16BitStereo(uint64_t position, uint64_t rate,
+					   const char* start, uint64_t length);
 
-void MV_Mix16BitMono16(unsigned long position, unsigned long rate,
-					   const char* start, unsigned long length);
+void MV_Mix16BitMono16(uint64_t position, uint64_t rate,
+					   const char* start, uint64_t length);
 
-void MV_Mix8BitMono16(unsigned long position, unsigned long rate,
-					  const char* start, unsigned long length);
+void MV_Mix8BitMono16(uint64_t position, uint64_t rate,
+					  const char* start, uint64_t length);
 
-void MV_Mix8BitStereo16(unsigned long position, unsigned long rate,
-						const char* start, unsigned long length);
+void MV_Mix8BitStereo16(uint64_t position, uint64_t rate,
+						const char* start, uint64_t length);
 
-void MV_Mix16BitStereo16(unsigned long position, unsigned long rate,
-						 const char* start, unsigned long length);
+void MV_Mix16BitStereo16(uint64_t position, uint64_t rate,
+						 const char* start, uint64_t length);
 
 void MV_16BitReverb(const char* src, char* dest, const VOLUME16* volume,
 					int count);

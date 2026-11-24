@@ -81,7 +81,7 @@ void MUSIC_SetPosition(int time)
 {
 	if(!useoplmusic || !OPL_IsHooked())
 	{
-		MUSIC_SetSongTime((unsigned long)time);
+		MUSIC_SetSongTime((uint64_t)time);
 	}
 }
 
@@ -106,9 +106,9 @@ int SoundNumber(int x)
 // again
 //
 //***************************************************************************
-void SD_MakeCacheable(unsigned long sndnum)
+void SD_MakeCacheable(uint64_t sndnum)
 {
-	if (sndnum == (unsigned long)-1)
+	if (sndnum == (uint64_t)-1)
 	{
 		return;
 	}
@@ -294,12 +294,12 @@ int SD_PlayIt(int sndnum, int angle, int distance, int pitch)
 	if (strncmp("Creative", (const char *)snd, 8) == 0)
 	{
 		voice = FX_PlayVOC3D((char*)snd, pitch, angle, distance,
-							 sounds[sndnum].priority, (unsigned long)sndnum);
+							 sounds[sndnum].priority, (uint64_t)sndnum);
 	}
 	else if(strncmp("RIFF", (const char *)snd, 4) == 0)
 	{
 		voice = FX_PlayWAV3D((char*)snd, pitch, angle, distance,
-							 sounds[sndnum].priority, (unsigned long)sndnum);
+							 sounds[sndnum].priority, (uint64_t)sndnum);
 	}
 	else {
 		Error("Invalid audio format for %s!", W_GetNameForNum(SoundNumber(sndnum)));

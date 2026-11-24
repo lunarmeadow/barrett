@@ -195,7 +195,7 @@ int FX_Shutdown(void)
    Sets the function to call when a voice is done.
 ---------------------------------------------------------------------*/
 
-int FX_SetCallBack(void (*function)(unsigned long))
+int FX_SetCallBack(void (*function)(uint64_t))
 
 {
 	int status;
@@ -424,7 +424,7 @@ int FX_SetFrequency(int handle, int frequency)
 ---------------------------------------------------------------------*/
 
 int FX_PlayVOC(char* ptr, int pitchoffset, int vol, int left, int right,
-			   int priority, unsigned long callbackval)
+			   int priority, uint64_t callbackval)
 
 {
 	int handle;
@@ -448,7 +448,7 @@ int FX_PlayVOC(char* ptr, int pitchoffset, int vol, int left, int right,
 
 int FX_PlayLoopedVOC(char* ptr, long loopstart, long loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
-					 unsigned long callbackval)
+					 uint64_t callbackval)
 
 {
 	int handle;
@@ -471,7 +471,7 @@ int FX_PlayLoopedVOC(char* ptr, long loopstart, long loopend, int pitchoffset,
 ---------------------------------------------------------------------*/
 
 int FX_PlayWAV(char* ptr, int pitchoffset, int vol, int left, int right,
-			   int priority, unsigned long callbackval)
+			   int priority, uint64_t callbackval)
 
 {
 	int handle;
@@ -495,7 +495,7 @@ int FX_PlayWAV(char* ptr, int pitchoffset, int vol, int left, int right,
 
 int FX_PlayLoopedWAV(char* ptr, long loopstart, long loopend, int pitchoffset,
 					 int vol, int left, int right, int priority,
-					 unsigned long callbackval)
+					 uint64_t callbackval)
 
 {
 	int handle;
@@ -519,7 +519,7 @@ int FX_PlayLoopedWAV(char* ptr, long loopstart, long loopend, int pitchoffset,
 ---------------------------------------------------------------------*/
 
 int FX_PlayVOC3D(char* ptr, int pitchoffset, int angle, int distance,
-				 int priority, unsigned long callbackval)
+				 int priority, uint64_t callbackval)
 
 {
 	int handle;
@@ -543,7 +543,7 @@ int FX_PlayVOC3D(char* ptr, int pitchoffset, int angle, int distance,
 ---------------------------------------------------------------------*/
 
 int FX_PlayWAV3D(char* ptr, int pitchoffset, int angle, int distance,
-				 int priority, unsigned long callbackval)
+				 int priority, uint64_t callbackval)
 
 {
 	int handle;
@@ -565,9 +565,9 @@ int FX_PlayWAV3D(char* ptr, int pitchoffset, int angle, int distance,
    Begin playback of raw sound data with the given volume and priority.
 ---------------------------------------------------------------------*/
 
-int FX_PlayRaw(char* ptr, unsigned long length, unsigned rate, int pitchoffset,
+int FX_PlayRaw(char* ptr, uint64_t length, unsigned rate, int pitchoffset,
 			   int vol, int left, int right, int priority,
-			   unsigned long callbackval)
+			   uint64_t callbackval)
 
 {
 	int handle;
@@ -589,10 +589,10 @@ int FX_PlayRaw(char* ptr, unsigned long length, unsigned rate, int pitchoffset,
    Begin playback of raw sound data with the given volume and priority.
 ---------------------------------------------------------------------*/
 
-int FX_PlayLoopedRaw(char* ptr, unsigned long length, char* loopstart,
+int FX_PlayLoopedRaw(char* ptr, uint64_t length, char* loopstart,
 					 char* loopend, unsigned rate, int pitchoffset, int vol,
 					 int left, int right, int priority,
-					 unsigned long callbackval)
+					 uint64_t callbackval)
 
 {
 	int handle;
@@ -704,10 +704,10 @@ int FX_StopAllSounds(void)
 ---------------------------------------------------------------------*/
 
 int FX_StartDemandFeedPlayback(void (*function)(char** ptr,
-												unsigned long* length),
+												uint64_t* length),
 							   int rate, int pitchoffset, int vol, int left,
 							   int right, int priority,
-							   unsigned long callbackval)
+							   uint64_t callbackval)
 
 {
 	int handle;

@@ -34,7 +34,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #define MAXDETUNE 25
 
-static unsigned long PitchTable[12][MAXDETUNE] = {
+static uint64_t PitchTable[12][MAXDETUNE] = {
 	{0x10000, 0x10097, 0x1012f, 0x101c7, 0x10260, 0x102f9, 0x10392,
 	 0x1042c, 0x104c6, 0x10561, 0x105fb, 0x10696, 0x10732, 0x107ce,
 	 0x1086a, 0x10907, 0x109a4, 0x10a41, 0x10adf, 0x10b7d, 0x10c1b,
@@ -131,10 +131,10 @@ void PITCH_Init
    Returns a fixed-point value to scale number the specified amount.
 ---------------------------------------------------------------------*/
 
-unsigned long PITCH_GetScale(int pitchoffset)
+uint32_t PITCH_GetScale(int pitchoffset)
 
 {
-	unsigned long scale;
+	uint32_t scale;
 	int octaveshift;
 	int noteshift;
 	int note;
