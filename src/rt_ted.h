@@ -169,6 +169,7 @@ void PrintTileStats(void);
 void GetMapInfo(mapfileinfo_t* mapinfo);
 void GetMapFileName(char* filename);
 void SetBattleMapFileName(char* filename);
+void SetROTTMaps();
 word GetMapCRC(int num);
 
 int GetNextMap(int tilex, int tiley);

@@ -1706,6 +1706,21 @@ void SetBattleMapFileName(char* filename)
 /*
 ======================
 =
+= SetROTTMaps
+=
+======================
+*/
+void SetROTTMaps()
+{
+	if (IS_SHAREWARE)
+		ROTTMAPS = SHAREWAREGAMELEVELS;
+	else
+		ROTTMAPS = STANDARDGAMELEVELS;	
+}
+
+/*
+======================
+=
 = GetMapCRC
 =
 ======================

@@ -4927,6 +4927,7 @@ bool LoadTheGame(int num, gamestorage_t* game)
 	// printf("LOAD PATH: %s \n", game->info.path);
 	// printf("LOAD FILENAME: %s \n", game->info.file);
 
+	SetROTTMaps();
 	mapcrc = GetMapCRC(gamestate.mapon);
 
 	if (mapcrc != game->mapcrc)
