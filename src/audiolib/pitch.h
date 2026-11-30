@@ -31,6 +31,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #ifndef __PITCH_H
 #define __PITCH_H
 
+#include <stdint.h>
+
 enum PITCH_ERRORS
 {
 	PITCH_Warning = -2,

@@ -33,6 +33,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 // platform.h is in buildengine, but I need the byteswapping macros... --ryan.
 #include "platform.h"
+#include <stdint.h>
 
 #define MV_MinVoiceHandle 1
 
