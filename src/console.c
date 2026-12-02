@@ -44,6 +44,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "sprites.h"
 #include "rt_stat.h"
 #include "rt_debug.h"
+#include "m_misc.h"
 #include "w_wad.h"
 #include "console.h"
 
@@ -1120,13 +1121,13 @@ bool console_exec(char *filename)
 	long length;
 	char *_filename;
 
-	_filename = FindFileByName(filename);
+	_filename = M_FileCaseExists(filename);
 	if (!_filename)
 		return false;
 
 	/* read in file */
 	file = SafeOpenRead(_filename);
-	length = filelength(file);
+	length = safe_filelength(file);
 	buffer = SafeMalloc(length + 1);
 	SafeRead(file, buffer, length);
 	close(file);
@@ -1152,7 +1153,7 @@ bool console_write_config(char *filename)
 	cvar_t *cvar;
 
 	/* make path */
-	path = FindFileByName(filename);
+	path = M_FileCaseExists(filename);
 	if (!path)
 		return false;
 

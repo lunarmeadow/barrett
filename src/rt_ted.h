@@ -119,6 +119,7 @@ extern int shapestart, shapestop;
 extern int NUMSPAWNLOCATIONS;
 extern int mapwidth;
 extern int mapheight;
+extern char* ROTTMAPS;
 
 extern wall_t walls[MAXWALLTILES];
 extern str_clock Clocks[MAXCLOCKS];

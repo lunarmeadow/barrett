@@ -539,7 +539,7 @@ CP_itemtype ControlMMenu[] = {
 	{1, "eaopt\0", 'A', (menuptr)CP_ExtGameOptionsMenu},
 	{1, "muvolumn\0", 'M', (menuptr)MusicVolume},
 	{1, "fxvolumn\0", 'S', (menuptr)FXVolume},
-	{ 1, "console\0", 'L', { .vv = CP_Console }};
+	{ 1, "console\0", 'L', (menuptr)CP_Console }};
 
 CP_MenuNames OptionsNames[] = {
 	"AUTO DETAIL ADJUST", "LIGHT DIMINISHING",	"BOBBIN'",

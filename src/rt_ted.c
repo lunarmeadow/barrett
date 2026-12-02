@@ -102,7 +102,7 @@ char LevelName[80];
 static cache_t* cachelist;
 static word cacheindex;
 static bool CachingStarted = false;
-static char* ROTTMAPS;
+char* ROTTMAPS;
 char* BATTMAPS;
 
 static char NormalWeaponTiles[10] = {46, 48, 49, 50, 51, 52, 53, 54, 55, 56};
