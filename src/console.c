@@ -706,7 +706,7 @@ static void console_push_line(char *ptr)
 		len = sizeof(char *) * (CONSOLE_NUM_LINES / 2);
 
 		/* copy second half to first half */
-		memcpy(first, second, len);
+		memmove(first, second, len);
 
 		/* zero out second half (minus one for input line) */
 		second = &console.lines[CONSOLE_NUM_LINES / 2];
