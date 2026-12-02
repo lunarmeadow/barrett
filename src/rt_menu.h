@@ -168,6 +168,7 @@ void FreeSavedScreenPtr(void);
 void CleanUpControlPanel(void);
 void SetUpControlPanel(void);
 void ControlPanel(byte scancode);
+void CP_Console(void);
 menu_items CP_MainMenu(void);
 int getASCII(void);
 void DoMainMenu(void);

@@ -68,6 +68,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "cin_main.h"
 #include "rottnet.h"
 #include "rt_scale.h"
+#include "console.h"
 
 #include "music.h"
 #include "fx_man.h"
@@ -258,6 +259,11 @@ int main(int argc, char* argv[])
 	// Start up Memory manager with a certain amount of reserved memory
 
 	Z_Init(50000, 1000000);
+
+	/* initialize console */
+	console_init();
+	cmdlib_init();
+	cvarlib_init();
 
 	IN_Startup();
 
@@ -1625,6 +1631,11 @@ void ShutDown(void)
 	ShutdownSoftError();
 	Z_ShutDown();
 	W_Shutdown();
+
+	/* shutdown console */
+	console_quit();
+	cmdlib_quit();
+	cvarlib_quit();
 	//   _settextcursor (0x0607);
 }
 

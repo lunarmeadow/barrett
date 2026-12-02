@@ -33,6 +33,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "rt_main.h"
 #include "rt_net.h"
 #include "rt_com.h"
+#include "console.h"
+
 #include <stdlib.h>
 
 /*
@@ -382,6 +384,8 @@ int AddMessage(char* text, int flags)
 
 	new = GetFreeMessage();
 	SetMessage(new, text, flags);
+
+	console_printf(text);
 
 	return (new);
 }

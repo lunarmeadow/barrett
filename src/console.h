@@ -50,10 +50,10 @@ enum {
 
 /* cvar value union */
 typedef union cvar_value {
-	boolean b;
+	bool b;
 	int i;
 	unsigned int u;
-	fixed x;
+	fix32_t x;
 	float f;
 	char *s;
 } cvar_value_t;
@@ -149,7 +149,7 @@ typedef struct cmd {
 //
 //****************************************************************************
 
-extern boolean console_should_close;
+extern bool console_should_close;
 
 //****************************************************************************
 //
@@ -164,13 +164,13 @@ cvar_t *cvar_retrieve(const char *name);
 void cvar_register(cvar_t *cvar);
 
 /* returns true if the cvar has been changed from its default value */
-boolean cvar_is_set(const char *name);
+bool cvar_is_set(const char *name);
 
 /* returns true if the cvar has the protected flag */
-boolean cvar_is_protected(const char *name);
+bool cvar_is_protected(const char *name);
 
 /* retrieve boolean from cvar */
-boolean cvar_get_bool(const char *name);
+bool cvar_get_bool(const char *name);
 
 /* retrieve int from cvar */
 int cvar_get_int(const char *name);
@@ -179,7 +179,7 @@ int cvar_get_int(const char *name);
 unsigned int cvar_get_uint(const char *name);
 
 /* retrieve fixed from cvar */
-fixed cvar_get_fixed(const char *name);
+fix32_t cvar_get_fixed(const char *name);
 
 /* retrieve float from cvar */
 float cvar_get_float(const char *name);
@@ -188,7 +188,7 @@ float cvar_get_float(const char *name);
 const char *cvar_get_string(const char *name);
 
 /* set cvar */
-boolean cvar_set(const char *name, const char *value);
+bool cvar_set(const char *name, const char *value);
 
 /* register standard library of cvars */
 void cvarlib_init(void);
@@ -209,7 +209,7 @@ void cmdlib_init(void);
 void cmdlib_quit(void);
 
 /* initialize developer console */
-boolean console_init(void);
+bool console_init(void);
 
 /* shutdown console */
 void console_quit(void);
@@ -224,9 +224,9 @@ void console_printf(const char *s, ...);
 void console_evaluate(char *s);
 
 /* execute console commands from filename */
-boolean console_exec(char *filename);
+bool console_exec(char *filename);
 
 /* write all cvars to config file */
-boolean console_write_config(char *filename);
+bool console_write_config(char *filename);
 
 #endif /* _console_public */

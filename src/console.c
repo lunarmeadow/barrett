@@ -40,7 +40,6 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "rt_menu.h"
 #include "rt_game.h"
 #include "rt_ted.h"
-#include "rt_datadir.h"
 #include "states.h"
 #include "sprites.h"
 #include "rt_stat.h"
@@ -96,7 +95,7 @@ void cvar_register(cvar_t *cvar)
 	}
 }
 
-boolean cvar_is_set(const char *name)
+bool cvar_is_set(const char *name)
 {
 	cvar_t *cvar;
 
@@ -106,7 +105,7 @@ boolean cvar_is_set(const char *name)
 	return cvar->flags & CVAR_FLAG_SET;
 }
 
-boolean cvar_is_protected(const char *name)
+bool cvar_is_protected(const char *name)
 {
 	cvar_t *cvar;
 
@@ -116,7 +115,7 @@ boolean cvar_is_protected(const char *name)
 	return cvar->flags & CVAR_FLAG_PROTECTED;
 }
 
-boolean cvar_get_bool(const char *name)
+bool cvar_get_bool(const char *name)
 {
 	cvar_t *cvar;
 
@@ -152,7 +151,7 @@ unsigned int cvar_get_uint(const char *name)
 	return cvar->val.u;
 }
 
-fixed cvar_get_fixed(const char *name)
+fix32_t cvar_get_fixed(const char *name)
 {
 	cvar_t *cvar;
 
@@ -189,7 +188,7 @@ const char *cvar_get_string(const char *name)
 }
 
 /* set cvar */
-boolean cvar_set(const char *name, const char *value)
+bool cvar_set(const char *name, const char *value)
 {
 	cvar_t *cvar;
 
@@ -260,7 +259,7 @@ cvar_t _cvarlib[] = {
 /* register standard library of cvars */
 void cvarlib_init(void)
 {
-	for (int i = 0; i < sizeof(_cvarlib) / sizeof(cvar_t); i++)
+	for (int i = 0; i < (sizeof(_cvarlib) / sizeof(cvar_t)); i++)
 	{
 		cvar_register(&_cvarlib[i]);
 	}
@@ -549,7 +548,7 @@ int _cmd_find(int argc, char **argv)
 /* dopefish */
 int _cmd_dopefish(int argc, char **argv)
 {
-	extern boolean dopefish;
+	extern bool dopefish;
 
 	if (dopefish)
 	{
@@ -681,7 +680,7 @@ static struct {
 } console;
 
 /* global variables */
-boolean console_should_close = false;
+bool console_should_close = false;
 
 /* push up console lines buffer with new pointer */
 static void console_push_line(char *ptr)
@@ -748,11 +747,11 @@ static void console_push(char *src)
 	}
 }
 /* tokenize based on semicolons and newlines */
-static boolean console_tokenize_semicolons_newlines(char *s, int max_argc, char **argv, int *argc)
+static bool console_tokenize_semicolons_newlines(char *s, int max_argc, char **argv, int *argc)
 {
 	char *ptr, *end;
 	int _argc = 0;
-	boolean comment = false;
+	bool comment = false;
 
 	/* fail */
 	if (!s || !max_argc || !argv || !argc)
@@ -825,11 +824,11 @@ static boolean console_tokenize_semicolons_newlines(char *s, int max_argc, char 
 }
 
 /* tokenize console into provided array */
-static boolean console_tokenize_whitespace_quotes(char *s, int max_argc, char **argv, int *argc)
+static bool console_tokenize_whitespace_quotes(char *s, int max_argc, char **argv, int *argc)
 {
 	char *ptr, *end;
 	int _argc = 0;
-	boolean quoted = false;
+	bool quoted = false;
 
 	/* fail */
 	if (!s || !max_argc || !argv || !argc)
@@ -901,7 +900,7 @@ static boolean console_tokenize_whitespace_quotes(char *s, int max_argc, char **
 }
 
 /* initialize developer console */
-boolean console_init(void)
+bool console_init(void)
 {
 	/* initialize all memory to zero */
 	memset(&console, 0, sizeof(console));
@@ -974,7 +973,7 @@ void console_printf(const char *s, ...)
 }
 
 /* parse one console command */
-static boolean console_parse_command(char *s)
+static bool console_parse_command(char *s)
 {
 	cmd_t *cmd;
 	cvar_t *cvar;
@@ -1113,7 +1112,7 @@ void console_evaluate(char *s)
 }
 
 /* execute console commands from filename */
-boolean console_exec(char *filename)
+bool console_exec(char *filename)
 {
 	char *buffer;
 	long size;
@@ -1145,7 +1144,7 @@ boolean console_exec(char *filename)
 }
 
 /* write all cvars to config file */
-boolean console_write_config(char *filename)
+bool console_write_config(char *filename)
 {
 	char *path;
 	int i;

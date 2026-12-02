@@ -70,6 +70,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "rt_msg.h"
 #include "rt_net.h"
 #include "rt_scale.h"
+#include "console.h"
 
 #include "rt_battl.h"
 #include "develop.h"
@@ -522,10 +523,10 @@ CP_MenuNames ControlMMenuNames[] = {
 	"VISUAL OPTIONS",	"CONTROLS",		  "USER OPTIONS",
 	"EXT USER OPTIONS", // bna added
 	"EXT GAME OPTIONS", // added by LT
-	"MUSIC VOLUME",		"SOUND FX VOLUME"
+	"MUSIC VOLUME",		"SOUND FX VOLUME", "LUDICROUS CONSOLE"
 
 };
-CP_iteminfo ControlMItems = {32,		  48 - 8, 7, 0, 32, ControlMMenuNames,
+CP_iteminfo ControlMItems = {32,		  48 - 8, 8, 0, 32, ControlMMenuNames,
 							 mn_largefont}; // bna added
 // CP_iteminfo ControlMItems = {32, 48, 4, 0, 32, ControlMMenuNames,
 // mn_largefont };
@@ -537,7 +538,8 @@ CP_itemtype ControlMMenu[] = {
 	{1, "euopt\0", 'E', (menuptr)CP_ExtOptionsMenu}, // bna added
 	{1, "eaopt\0", 'A', (menuptr)CP_ExtGameOptionsMenu},
 	{1, "muvolumn\0", 'M', (menuptr)MusicVolume},
-	{1, "fxvolumn\0", 'S', (menuptr)FXVolume}};
+	{1, "fxvolumn\0", 'S', (menuptr)FXVolume},
+	{ 1, "console\0", 'L', { .vv = CP_Console }};
 
 CP_MenuNames OptionsNames[] = {
 	"AUTO DETAIL ADJUST", "LIGHT DIMINISHING",	"BOBBIN'",
@@ -1386,6 +1388,7 @@ bool CP_CheckQuick(byte scancode)
 	{
 		switch (scancode)
 		{
+		case sc_Tilde:
 		case sc_Escape:
 		case sc_F1:
 		case sc_F2:
@@ -1411,8 +1414,9 @@ bool CP_CheckQuick(byte scancode)
 //
 //******************************************************************************
 void ControlPanel(byte scancode)
-
 {
+	bool was_in_console = false;
+
 	if (scancode == sc_Escape)
 	{
 		CP_MainMenu();
@@ -1472,6 +1476,12 @@ void ControlPanel(byte scancode)
 		Keyboard[sc_F10] = 0;
 		CP_Quit(-1);
 		break;
+	case sc_Tilde:
+		LastScan = 0;
+		Keyboard[sc_Tilde] = 0;
+		CP_Console();
+		was_in_console = true;
+		break;
 	}
 
 	if (playstate == ex_stillplaying)
@@ -1489,8 +1499,73 @@ void ControlPanel(byte scancode)
 		inmenu = false;
 	}
 
+	/* check if we were in console, and player didn't warp to another map */
+	if (playstate != ex_warped && was_in_console == true)
+	{
+		fizzlein = false;
+		DisableScreenStretch();
+	}
+
 	loadsavesound = false;
 }
+
+//******************************************************************************
+//
+// CP_Console
+//
+//******************************************************************************
+void CP_Console(void)
+{
+	/* console input buffer */
+	static char input[256];
+	int i;
+
+	/* set alternate menu buf for flipping */
+	if (numdone || (!ingame) || (!inmenu))
+		SetAlternateMenuBuf();
+
+	ClearMenuBuf();
+
+	/* draw console */
+	console_draw();
+
+	/* erase input line area */
+	EraseMenuBufRegion(CONSOLE_INPUT_X, CONSOLE_INPUT_Y, CONSOLE_INPUT_W, CONSOLE_INPUT_H);
+
+	/* set title */
+	SetMenuTitle("Ludicrous Console");
+
+	/* i don't really know what any of this does */
+	if ((!numdone) && ingame && inmenu)
+		RefreshMenuBuf(0);
+	else
+		FlipMenuBuf();
+
+	WaitKeyUp();
+
+	/* process user input */
+	while (US_LineInput(CONSOLE_INPUT_X, CONSOLE_INPUT_Y, input, NULL, true, sizeof(input) - 1, CONSOLE_INPUT_W, 0))
+	{
+		console_evaluate(input);
+		console_draw();
+		if (console_should_close == true)
+			break;
+	}
+
+	/* reset */
+	console_should_close = false;
+
+	/* clear key input buffer */
+	IN_ClearKeysDown();
+
+	/* return to options menu */
+	if (numdone || (!ingame) || (!inmenu))
+		DrawControlMenu();
+
+	/* what? */
+	numdone++;
+}
+
 
 //******************************************************************************
 //
