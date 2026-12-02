@@ -1,7 +1,20 @@
 # Barrett
 
-A Rise of the Triad source port based on [ROTTEXPR](https://github.com/LTCHIPS/rottexpr) focused on QoL for players and developers, expanded compatibility, new features, and better support for modern hardware.
+A modern, enhanced Rise of the Triad source port with a depth of features. 
 
+Features and enhancements include:
+- Faithful VGA aspect ratio emulation
+- Optimized renderer with visual bugs and artifacts fixed
+- Deeply customizable crosshairs
+- Configurable tweaks such as field-of-view or Doom-style weapon bobbing
+- Improved, modern controls
+- User-customizable OPL emulation
+- Improved asset management
+- Support for Ludicrous Edition levels and assets (WIP!)
+- Lua modding (WIP!)
+- ...and LUDICROUSLY more!
+
+Forked from [ROTTEXPR](https://github.com/LTCHIPS/rottexpr).
 ## Requirements
 
 Libraries:
