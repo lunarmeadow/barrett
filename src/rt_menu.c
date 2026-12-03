@@ -526,7 +526,7 @@ CP_MenuNames ControlMMenuNames[] = {
 	"MUSIC VOLUME",		"SOUND FX VOLUME", "LUDICROUS CONSOLE"
 
 };
-CP_iteminfo ControlMItems = {32,		  48 - 8, 8, 0, 32, ControlMMenuNames,
+CP_iteminfo ControlMItems = {32,		  24, 8, 0, 32, ControlMMenuNames,
 							 mn_largefont}; // bna added
 // CP_iteminfo ControlMItems = {32, 48, 4, 0, 32, ControlMMenuNames,
 // mn_largefont };
@@ -1524,6 +1524,7 @@ void CP_Console(void)
 	if (numdone || (!ingame) || (!inmenu))
 		SetAlternateMenuBuf();
 
+		
 	ClearMenuBuf();
 
 	/* draw console */

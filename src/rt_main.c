@@ -1993,9 +1993,16 @@ fromloadedgame:
 				return;
 			}
 
+			if ((playstate == ex_stillplaying) && (GamePaused == false) &&
+				(escaped == true))
+			{
+				MU_StartSong(song_level);
+				MU_RestoreSongPosition();
+			}
+			
 			if (playstate == ex_stillplaying)
 			{
-				SetupScreen(false);
+				SetupScreen(true);
 			}
 
 			if (loadedgame == true)
@@ -2007,13 +2014,6 @@ fromloadedgame:
 				((fizzlein == false) || (GamePaused)))
 			{
 				StartupClientControls();
-			}
-
-			if ((playstate == ex_stillplaying) && (GamePaused == false) &&
-				(escaped == true))
-			{
-				MU_StartSong(song_level);
-				MU_RestoreSongPosition();
 			}
 		}
 

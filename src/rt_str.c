@@ -756,6 +756,7 @@ bool US_LineInput(int x, int y, char* buf, const char* def, bool escok,
 			MN_PlayMenuSnd(SD_SELECTSND);
 			break;
 
+		case sc_Tilde:
 		case sc_Escape:
 			if (escok)
 			{
