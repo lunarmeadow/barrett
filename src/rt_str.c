@@ -994,6 +994,18 @@ bool US_ConsoleInput(int x, int y, char* buf, const char* def, bool escok,
 			Keyboard[sc_RightArrow] = 0;
 			break;
 
+		case sc_Tab:
+			MN_PlayMenuSnd(SD_SELECTSND);
+			strcpy(s, (char*)lastLine);
+			cursor = strlen(s);
+
+			Keyboard[sc_Tab] = 0;
+			lastkey = key_None;
+			redraw = true;
+
+			console_draw();
+			break;
+
 		case sc_UpArrow:
 			MN_PlayMenuSnd(SD_SELECTSND);
 			console_increment_scrollback(false);

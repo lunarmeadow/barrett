@@ -137,6 +137,8 @@ typedef struct cmd {
 /* number of lines to be tracked is double the amount that can be displayed */
 #define CONSOLE_NUM_LINES ((CONSOLE_BOX_H / CONSOLE_FONT_H - 1) * 8)
 
+#define CONSOLE_MAX_WIDTH 20
+
 /* line position macros */
 #define CONSOLE_LINE_X (CONSOLE_BOX_X + 1)
 #define CONSOLE_LINE_Y (CONSOLE_INPUT_Y - 1 - CONSOLE_FONT_H)
@@ -150,6 +152,7 @@ typedef struct cmd {
 //****************************************************************************
 
 extern bool console_should_close;
+extern char* lastLine[CONSOLE_MAX_WIDTH];
 
 //****************************************************************************
 //

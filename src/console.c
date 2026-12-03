@@ -683,6 +683,9 @@ static struct {
 // skip blank line
 static int scrollback = 1;
 
+// last inputted line
+char* lastLine[CONSOLE_MAX_WIDTH];
+
 /* global variables */
 bool console_should_close = false;
 
@@ -1165,6 +1168,8 @@ void console_evaluate(char *s)
 	/* tokenize each command segment */
 	for (i = 0; i < argc; i++)
 		console_parse_command(argv[i]);
+
+	strcpy((char*)lastLine, s);
 }
 
 /* execute console commands from filename */
