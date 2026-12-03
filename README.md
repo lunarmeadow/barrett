@@ -6,13 +6,14 @@ Features and enhancements include:
 - Faithful VGA aspect ratio emulation
 - Optimized renderer with visual bugs and artifacts fixed
 - Deeply customizable crosshairs
+- Developer console
 - Configurable tweaks such as field-of-view or Doom-style weapon bobbing
 - Improved, modern controls
 - User-customizable OPL emulation
 - Improved asset management
 - Support for Ludicrous Edition levels and assets (WIP!)
 - Lua modding (WIP!)
-- ...and LUDICROUSLY more!
+...and LUDICROUSLY more!
 
 Forked from [ROTTEXPR](https://github.com/LTCHIPS/rottexpr).
 ## Requirements
