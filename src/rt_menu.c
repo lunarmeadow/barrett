@@ -2811,10 +2811,10 @@ void CP_DrawSelectedGame(int w)
 	{
 		GetSavedHeader(w, &game);
 
-		if(game.barrettSaveFmt < BARRETT_SAVE_FORMAT)
+		if(game.version < BARRETT_SAVE_FORMAT)
 			DrawIncompatibleSave();
 		else
-			DrawStoredGameLevelset(&game.picture[0], game.episode, game.area, game.info.file);
+			DrawStoredGameLevelset(&game.picture[0], game.episode, game.area, game.mapfile);
 	}
 	else
 		EraseMenuBufRegion(SaveGamePicX, SaveGamePicY, 160, 124);
@@ -3081,8 +3081,7 @@ void QuickSaveGame(void)
 	{
 		game.episode = gamestate.episode;
 		game.area = gamestate.mapon;
-		game.version = ROTTVERSION;
-		game.barrettSaveFmt = BARRETT_SAVE_FORMAT;
+		game.version = BARRETT_SAVE_FORMAT;
 		strcpy(game.message, &SaveGameNames[which][0]);
 
 		if (SaveTheGame(which, &game) == true)
@@ -3192,8 +3191,7 @@ int CP_SaveGame(void)
 				memcpy(&game.picture[0], savedscreen, 16000);
 				game.episode = gamestate.episode;
 				game.area = gamestate.mapon;
-				game.version = ROTTVERSION;
-				game.barrettSaveFmt = BARRETT_SAVE_FORMAT;
+				game.version = BARRETT_SAVE_FORMAT;
 				strcpy(game.message, input);
 				strcpy(&SaveGameNames[which][0], input);
 

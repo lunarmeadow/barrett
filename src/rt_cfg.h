@@ -92,12 +92,6 @@ typedef struct
 	char* file;
 } AlternateInformation;
 
-typedef struct
-{
-	char path[PATH_MAX];
-	char file[80];
-} MapInformation;
-
 extern AlternateInformation RemoteSounds;
 extern AlternateInformation PlayerGraphics;
 extern AlternateInformation GameLevels;

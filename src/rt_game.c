@@ -4581,13 +4581,13 @@ bool SaveTheGame(int num, gamestorage_t* game)
 	//
 	// Save Alternate Game Level information for reloading game
 	//
-	memset(&game->info, 0, sizeof(game->info));
+	// memset(&game->info, 0, sizeof(game->info));
 
 	// todo: storefront scanning?
 	// game->info.path = getcwd(0, 0);
 
-	strncpy(game->info.file, MAPSET, 80);
-	strncpy(game->info.path, getcwd(0,0), MAX_PATH);
+	strncpy(game->mapfile, MAPSET, 80);
+	// strncpy(game->info.path, getcwd(0,0), MAX_PATH);
 
 	game->mapcrc = GetMapCRC(gamestate.mapon);
 
@@ -4911,7 +4911,7 @@ bool LoadTheGame(int num, gamestorage_t* game)
 	memcpy(game, bufptr, size);
 	bufptr += size;
 
-	if (game->barrettSaveFmt != BARRETT_SAVE_FORMAT)
+	if (game->version < BARRETT_SAVE_FORMAT)
 		return false;
 
 	// todo: swap with storefront path?
@@ -4921,12 +4921,12 @@ bool LoadTheGame(int num, gamestorage_t* game)
 	// 	Error("can't find mapset %s!", game->info.file);
 
 	memset(MAPSET, '\0', 80);
-	strncpy(MAPSET, game->info.file, sizeof(MAPSET));
+	strncpy(MAPSET, game->mapfile, sizeof(MAPSET));
 
 	gamestate.episode = game->episode;
 	gamestate.mapon = game->area;
 
-	memcpy(&GameLevels, &game->info, sizeof(GameLevels));
+	// memcpy(&GameLevels, &game->info, sizeof(GameLevels));
 
 	// printf("LOAD PATH: %s \n", game->info.path);
 	// printf("LOAD FILENAME: %s \n", game->info.file);

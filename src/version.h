@@ -25,7 +25,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #define ROTTMINORVERSION 4
 #define ROTTVERSION		 ((ROTTMAJORVERSION * 10) + (ROTTMINORVERSION))
 
-// number denoting the current save format iteration starting from 10 increasing by 1
-#define BARRETT_SAVE_FORMAT 10
+// increment on update that breaks compat with old savegames
+#define BARRETT_SAVE_ITERATION 1
+
+#define BARRETT_SAVE_FORMAT ROTTVERSION + BARRETT_SAVE_ITERATION
 
 #endif
