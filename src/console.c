@@ -48,7 +48,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "w_wad.h"
 #include "console.h"
 
-extern char * ROTTMAPS;
+extern char * MAPSET;
 
 //****************************************************************************
 //
@@ -361,7 +361,7 @@ int _cmd_map(int argc, char **argv)
 	if (argc < 2)
 	{
 		console_printf("%s: E%dA%d - \"%s\" (%d)",
-			ROTTMAPS,
+			MAPSET,
 			gamestate.episode,
 			GetLevel(gamestate.episode, gamestate.mapon),
 			LevelName,
@@ -424,7 +424,7 @@ int _cmd_mapset(int argc, char **argv)
 
 	if (argc < 2)
 	{
-		console_printf("%s", ROTTMAPS);
+		console_printf("%s", MAPSET);
 		return 0;
 	}
 
@@ -442,9 +442,9 @@ int _cmd_mapset(int argc, char **argv)
 		return 1;
 	}
 
-	ROTTMAPS = filename;
+	MAPSET = filename;
 
-	console_printf("mapset changed to \"%s\"", ROTTMAPS);
+	console_printf("mapset changed to \"%s\"", MAPSET);
 
 	return 0;
 }

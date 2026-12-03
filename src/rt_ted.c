@@ -102,7 +102,7 @@ char LevelName[80];
 static cache_t* cachelist;
 static word cacheindex;
 static bool CachingStarted = false;
-char* ROTTMAPS;
+char* MAPSET;
 char* BATTMAPS;
 
 static char NormalWeaponTiles[10] = {46, 48, 49, 50, 51, 52, 53, 54, 55, 56};
@@ -1649,21 +1649,13 @@ void GetMapFileName(char* filename)
 	{
 		strcpy(filename, BattleLevels.file);
 	}
-	else if (GameLevels.avail == true)
-	{
-		strcpy(filename, GameLevels.file);
-	}
 	else if (BATTLEMODE)
 	{
 		strcpy(filename, BATTMAPS);
 	}
 	else
 	{
-		if (IS_SHAREWARE)
-			ROTTMAPS = SHAREWAREGAMELEVELS;
-		else
-			ROTTMAPS = STANDARDGAMELEVELS;
-		strcpy(filename, ROTTMAPS);
+		strcpy(filename, MAPSET);
 	}
 }
 
@@ -1680,12 +1672,10 @@ void GetMapFilePath (char* filename, size_t n)
 
 	if (BATTLEMODE && BattleLevels.avail == true)
 		src = BattleLevels.file;
-	else if (GameLevels.avail == true)
-		src = GameLevels.file;
 	else if (BATTLEMODE)
 		src = BATTMAPS;
 	else
-		src = ROTTMAPS;
+		src = MAPSET;
 
 	strncpy(filename, src, n);
 }
@@ -1701,21 +1691,6 @@ void SetBattleMapFileName(char* filename)
 {
 	BattleLevels.avail = true;
 	BattleLevels.file = strdup(filename);
-}
-
-/*
-======================
-=
-= SetROTTMaps
-=
-======================
-*/
-void SetROTTMaps()
-{
-	if (IS_SHAREWARE)
-		ROTTMAPS = SHAREWAREGAMELEVELS;
-	else
-		ROTTMAPS = STANDARDGAMELEVELS;	
 }
 
 /*
@@ -1781,17 +1756,13 @@ void GetMapInfo(mapfileinfo_t* mapinfo)
 	{
 		GetAlternateMapInfo(mapinfo, &BattleLevels);
 	}
-	else if (GameLevels.avail == true)
-	{
-		GetAlternateMapInfo(mapinfo, &GameLevels);
-	}
 	else if (BATTLEMODE)
 	{
 		GetMapFileInfo(mapinfo, BATTMAPS);
 	}
 	else
 	{
-		GetMapFileInfo(mapinfo, ROTTMAPS);
+		GetMapFileInfo(mapinfo, MAPSET);
 	}
 }
 
@@ -1929,13 +1900,7 @@ void LoadAlternateMap(AlternateInformation* info, int mapnum)
 ======================
 */
 void LoadROTTMap(int mapnum)
-
 {
-	if (IS_SHAREWARE)
-		ROTTMAPS = SHAREWAREGAMELEVELS;
-	else
-		ROTTMAPS = STANDARDGAMELEVELS;
-
 	if (tedlevel == true)
 	{
 		LoadTedMap("rot", mapnum);
@@ -1944,17 +1909,13 @@ void LoadROTTMap(int mapnum)
 	{
 		LoadAlternateMap(&BattleLevels, mapnum);
 	}
-	else if (GameLevels.avail == true)
-	{
-		LoadAlternateMap(&GameLevels, mapnum);
-	}
 	else if (BATTLEMODE)
 	{
 		ReadROTTMap(BATTMAPS, mapnum);
 	}
 	else
 	{
-		ReadROTTMap(ROTTMAPS, mapnum);
+		ReadROTTMap(MAPSET, mapnum);
 	}
 }
 
