@@ -4581,12 +4581,11 @@ bool SaveTheGame(int num, gamestorage_t* game)
 	// Save Alternate Game Level information for reloading game
 	//
 	memset(&game->info, 0, sizeof(game->info));
-	if (GameLevels.avail == true)
-	{
-		game->info.path = GameLevels.path;
-		game->info.file = GameLevels.file;
-		game->info.avail = true;
-	}
+
+	// todo: storefront scanning?
+	game->info.path = getcwd(0, 0);
+	game->info.file = MAPSET;
+	game->info.avail = false;
 
 	game->mapcrc = GetMapCRC(gamestate.mapon);
 
@@ -4913,12 +4912,14 @@ bool LoadTheGame(int num, gamestorage_t* game)
 	if (game->version != ROTTVERSION)
 		return false;
 
-	//Fix for crash when loading a save on a custom map pack
-	if (GameLevels.avail)
+
+	if(MAPSET != game->info.file)
 	{
-		memcpy(&game->info.file, &GameLevels.file, sizeof(GameLevels.file));
+		// todo: swap with storefront path?
 		game->info.path = getcwd(0, 0);
+		MAPSET = game->info.file;
 	}
+
 	memcpy(&GameLevels, &game->info, sizeof(GameLevels));
 
 	gamestate.episode = game->episode;
@@ -4927,7 +4928,6 @@ bool LoadTheGame(int num, gamestorage_t* game)
 	// printf("LOAD PATH: %s \n", game->info.path);
 	// printf("LOAD FILENAME: %s \n", game->info.file);
 
-	SetROTTMaps();
 	mapcrc = GetMapCRC(gamestate.mapon);
 
 	if (mapcrc != game->mapcrc)

@@ -58,6 +58,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #define sc_F11		   0x57
 #define sc_F12		   0x58
 #define sc_PrintScreen 0x37
+#define sc_Tilde       0x29
 
 #define sc_OpenBracket	0x1a
 #define sc_CloseBracket 0x1b

@@ -43,4 +43,13 @@ fix32_t FixedDiv2(fix32_t a, fix32_t b);
 fix32_t FixedScale(fix32_t orig, fix32_t factor, fix32_t divisor);
 fix32_t FixedMulShift(fix32_t a, fix32_t b, fix32_t shift);
 
+/* int & float to fixed */
+#define FIXED(a) ((fix32_t)((a) * (1 << 16)))
+
+/* fixed to int */
+#define FIXED_TO_INT(a) ((int)((a) >> 16))
+
+/* fixed to float */
+#define FIXED_TO_FLOAT(a) ((float)((a) * (1.0f / (float)(1 << 16))))
+
 #endif

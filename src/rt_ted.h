@@ -119,6 +119,7 @@ extern int shapestart, shapestop;
 extern int NUMSPAWNLOCATIONS;
 extern int mapwidth;
 extern int mapheight;
+extern char* MAPSET;
 
 extern wall_t walls[MAXWALLTILES];
 extern str_clock Clocks[MAXCLOCKS];
@@ -169,7 +170,6 @@ void PrintTileStats(void);
 void GetMapInfo(mapfileinfo_t* mapinfo);
 void GetMapFileName(char* filename);
 void SetBattleMapFileName(char* filename);
-void SetROTTMaps();
 word GetMapCRC(int num);
 
 int GetNextMap(int tilex, int tiley);

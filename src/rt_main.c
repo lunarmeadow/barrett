@@ -68,6 +68,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "cin_main.h"
 #include "rottnet.h"
 #include "rt_scale.h"
+#include "console.h"
 
 #include "music.h"
 #include "fx_man.h"
@@ -259,9 +260,20 @@ int main(int argc, char* argv[])
 
 	Z_Init(50000, 1000000);
 
+	/* initialize console */
+	console_init();
+	cmdlib_init();
+	cvarlib_init();
+
 	IN_Startup();
 
 	InitializeGameCommands();
+
+	if (IS_SHAREWARE)
+		MAPSET = SHAREWAREGAMELEVELS;
+	else
+		MAPSET = STANDARDGAMELEVELS;
+
 	if (standalone == false)
 	{
 		ReadConfig();
@@ -836,8 +848,7 @@ void SetupWads(void)
 					fread(buf, 3, 3, f); // is the 3 first letters RTL (RTC)
 					if ((strstr(buf, "RTL") != 0) || (strstr(buf, "RTC") != 0) || (strstr(buf, "RXL") != 0) || (strstr(buf, "RXC") != 0))
 					{
-						GameLevels.file = strdup(tempstr);
-						GameLevels.avail++;
+						MAPSET = GameLevels.file = strdup(tempstr);
 						buf = realloc(buf, 32 + strlen(tempstr));
 						strncpy(buf, "Adding ", 7);
 						strncat(buf, tempstr, strlen(tempstr) + 32);
@@ -1179,7 +1190,7 @@ void GameLoop(void)
 					if (IS_NOT_SHAREWARE && (!LastScan) && (!IN_GetMouseButtons()))
 						DoMicroStoryScreen();
 					if ((!LastScan) && (!IN_GetMouseButtons()) &&
-						(lowmemory == 0) && (GameLevels.avail == false))
+						(lowmemory == 0) && (strcmp(MAPSET, STANDARDGAMELEVELS) == 0))
 					{
 						if (demonumber == -1)
 							demonumber = RandomNumber("GameLoop", 0);
@@ -1625,6 +1636,11 @@ void ShutDown(void)
 	ShutdownSoftError();
 	Z_ShutDown();
 	W_Shutdown();
+
+	/* shutdown console */
+	console_quit();
+	cmdlib_quit();
+	cvarlib_quit();
 	//   _settextcursor (0x0607);
 }
 
@@ -1977,9 +1993,16 @@ fromloadedgame:
 				return;
 			}
 
+			if ((playstate == ex_stillplaying) && (GamePaused == false) &&
+				(escaped == true))
+			{
+				MU_StartSong(song_level);
+				MU_RestoreSongPosition();
+			}
+
 			if (playstate == ex_stillplaying)
 			{
-				SetupScreen(false);
+				SetupScreen(true);
 			}
 
 			if (loadedgame == true)
@@ -1991,13 +2014,6 @@ fromloadedgame:
 				((fizzlein == false) || (GamePaused)))
 			{
 				StartupClientControls();
-			}
-
-			if ((playstate == ex_stillplaying) && (GamePaused == false) &&
-				(escaped == true))
-			{
-				MU_StartSong(song_level);
-				MU_RestoreSongPosition();
 			}
 		}
 
