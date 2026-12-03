@@ -50,6 +50,10 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 extern char * MAPSET;
 
+#ifndef countof
+#define countof(a) (sizeof(a)/sizeof(a[0]))
+#endif
+
 //****************************************************************************
 //
 // CVAR
@@ -260,7 +264,7 @@ cvar_t _cvarlib[] = {
 /* register standard library of cvars */
 void cvarlib_init(void)
 {
-	for (int i = 0; i < (sizeof(_cvarlib) / sizeof(cvar_t)); i++)
+	for (int i = 0; i < countof(_cvarlib); i++)
 	{
 		cvar_register(&_cvarlib[i]);
 	}
@@ -651,7 +655,7 @@ cmd_t _cmdlib[] = {
 /* register standard library of cmds */
 void cmdlib_init(void)
 {
-	for (int i = 0; i < sizeof(_cmdlib) / sizeof(cmd_t); i++)
+	for (int i = 0; i < countof(_cmdlib); i++)
 	{
 		cmd_register(&_cmdlib[i]);
 	}
@@ -1233,9 +1237,9 @@ bool console_write_config(char *filename)
 			{
 				case CVAR_TYPE_BOOL:
 					if (cvar->val.b)
-						fprintf(file, "%s true\n");
+						fprintf(file, "%s true\n", cvar->name);
 					else
-						fprintf(file, "%s false\n");
+						fprintf(file, "%s false\n", cvar->name);
 					break;
 
 				case CVAR_TYPE_INT:

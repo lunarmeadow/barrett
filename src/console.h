@@ -49,7 +49,7 @@ enum {
 };
 
 /* cvar value union */
-typedef union cvar_value {
+typedef union cvar_value_u {
 	bool b;
 	int i;
 	unsigned int u;
@@ -66,7 +66,7 @@ enum {
 };
 
 /* cvar structure */
-typedef struct cvar {
+typedef struct cvar_s {
 	/* name for searching */
 	const char *name;
 
@@ -83,11 +83,11 @@ typedef struct cvar {
 	unsigned int flags;
 
 	/* next in chain */
-	struct cvar *next;
+	struct cvar_s *next;
 } cvar_t;
 
 /* console command structure */
-typedef struct cmd {
+typedef struct cmd_s {
 	/* name for searching */
 	const char *name;
 
@@ -98,7 +98,7 @@ typedef struct cmd {
 	int (*func)(int, char**);
 
 	/* next in chain */
-	struct cmd *next;
+	struct cmd_s *next;
 } cmd_t;
 
 //****************************************************************************
