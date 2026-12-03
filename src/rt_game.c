@@ -4591,6 +4591,16 @@ bool SaveTheGame(int num, gamestorage_t* game)
 
 	game->mapcrc = GetMapCRC(gamestate.mapon);
 
+	// set barrett version save was made with
+	game->barrett_minor = BARRETTMINORVERSION;
+	game->barrett_major = BARRETTMAJORVERSION;
+	game->barrett_patch = BARRETTPATCHVERSION;
+
+	// magic to detect new header
+	game->newHeader = BARRETTSAVEMAGIC;
+
+	strncpy(game->barrett_lifecycle, BARRETTLIFECYCLE, sizeof(game->barrett_lifecycle));
+	
 	// Create the proper file name
 
 	itoa(num, &loadname[7], 16);

@@ -893,7 +893,7 @@ void CP_DrawSelectedGame(int w);
 int HandleMenu(CP_iteminfo* item_i, CP_itemtype* items, void (*routine)(int w));
 void DrawStoredGame(byte* pic, int episode, int area);
 void DrawStoredGameLevelset(byte* pic, int episode, int area, char* levelset);
-void DrawIncompatibleSave();
+void DrawIncompatibleSave(gamestorage_t* game);
 void DrawCustomKeyboard(void);
 void DrawBattleModeName(int which);
 void DrawBattleModeDescription(int w);
@@ -2812,7 +2812,7 @@ void CP_DrawSelectedGame(int w)
 		GetSavedHeader(w, &game);
 
 		if(game.version < BARRETT_SAVE_FORMAT)
-			DrawIncompatibleSave();
+			DrawIncompatibleSave(&game);
 		else
 			DrawStoredGameLevelset(&game.picture[0], game.episode, game.area, game.mapfile);
 	}
@@ -2888,21 +2888,35 @@ char str[3];
 	DrawMenuBufPicture(SaveGamePicX, SaveGamePicY, pic, 160, 100);
 }
 
-void DrawIncompatibleSave()
+void DrawIncompatibleSave(gamestorage_t* game)
 {
 	byte* shape;
 
 	shape = W_CacheLumpNum(W_GetNumForName("newfnt1"), PU_CACHE, Cvt_font_t, 1);
 	newfont1 = (font_t*)shape;
 	CurrentFont = newfont1;
-	EraseMenuBufRegion(0, 115, 160, 32);
+	EraseMenuBufRegion(0, 0, 180, 145);
 
-	DrawMenuBufPropString(33, 66, "Incompatible");
-	DrawMenuBufPropString(33,82, "Save File!");
+	DrawMenuBufPropString(25, 60, "Incompatible");
+	DrawMenuBufPropString(25,76, "Save File!");
 
 	CurrentFont = tinyfont;
 
-	DrawMenuBufPropString(33,97, "Use an older version of Barrett!");
+	if(game->newHeader == BARRETTSAVEMAGIC)
+	{
+		char verString[64];
+
+		snprintf(verString, sizeof(verString), "Save made with Barrett v%u.%u.%u-%s!", game->barrett_major, game->barrett_minor, game->barrett_patch, game->barrett_lifecycle);
+
+		DrawMenuBufPropString(25,91, "Use an older version of Barrett!");
+
+		DrawMenuBufPropString(25, 98, verString);
+	}
+	else
+	{
+		DrawMenuBufPropString(25,91, "This save was not made by Barrett,");
+		DrawMenuBufPropString(25, 98, "or was made by a very outdated version!");
+	}
 }
 
 //******************************************************************************
@@ -3082,6 +3096,7 @@ void QuickSaveGame(void)
 		game.episode = gamestate.episode;
 		game.area = gamestate.mapon;
 		game.version = BARRETT_SAVE_FORMAT;
+		
 		strcpy(game.message, &SaveGameNames[which][0]);
 
 		if (SaveTheGame(which, &game) == true)

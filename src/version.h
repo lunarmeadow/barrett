@@ -25,8 +25,17 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #define ROTTMINORVERSION 4
 #define ROTTVERSION		 ((ROTTMAJORVERSION * 10) + (ROTTMINORVERSION))
 
+#define BARRETTMAJORVERSION 1
+#define BARRETTMINORVERSION 4
+#define BARRETTPATCHVERSION 0
+
+// alpha, beta, RC, release
+#define BARRETTLIFECYCLE "beta"
+
+#define BARRETTSAVEMAGIC 0xDEADBEEF
+
 // increment on update that breaks compat with old savegames
-#define BARRETT_SAVE_ITERATION 1
+#define BARRETT_SAVE_ITERATION 2
 
 #define BARRETT_SAVE_FORMAT ROTTVERSION + BARRETT_SAVE_ITERATION
 
