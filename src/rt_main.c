@@ -270,9 +270,9 @@ int main(int argc, char* argv[])
 	InitializeGameCommands();
 
 	if (IS_SHAREWARE)
-		MAPSET = SHAREWAREGAMELEVELS;
+		strncpy(MAPSET, SHAREWAREGAMELEVELS, sizeof(MAPSET));
 	else
-		MAPSET = STANDARDGAMELEVELS;
+		strncpy(MAPSET, STANDARDGAMELEVELS, sizeof(MAPSET));
 
 	if (standalone == false)
 	{
@@ -848,7 +848,8 @@ void SetupWads(void)
 					fread(buf, 3, 3, f); // is the 3 first letters RTL (RTC)
 					if ((strstr(buf, "RTL") != 0) || (strstr(buf, "RTC") != 0) || (strstr(buf, "RXL") != 0) || (strstr(buf, "RXC") != 0))
 					{
-						MAPSET = GameLevels.file = strdup(tempstr);
+						GameLevels.file = strdup(tempstr);
+						strncpy(MAPSET, tempstr, sizeof(MAPSET));
 						buf = realloc(buf, 32 + strlen(tempstr));
 						strncpy(buf, "Adding ", 7);
 						strncat(buf, tempstr, strlen(tempstr) + 32);

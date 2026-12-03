@@ -3028,6 +3028,7 @@ void QuickSaveGame(void)
 		game.episode = gamestate.episode;
 		game.area = gamestate.mapon;
 		game.version = ROTTVERSION;
+		game.barrettSaveFmt = BARRETT_SAVE_FORMAT;
 		strcpy(game.message, &SaveGameNames[which][0]);
 
 		if (SaveTheGame(which, &game) == true)
@@ -3138,6 +3139,7 @@ int CP_SaveGame(void)
 				game.episode = gamestate.episode;
 				game.area = gamestate.mapon;
 				game.version = ROTTVERSION;
+				game.barrettSaveFmt = BARRETT_SAVE_FORMAT;
 				strcpy(game.message, input);
 				strcpy(&SaveGameNames[which][0], input);
 

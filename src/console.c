@@ -48,7 +48,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "w_wad.h"
 #include "console.h"
 
-extern char * MAPSET;
+extern char MAPSET[80];
 
 //****************************************************************************
 //
@@ -442,7 +442,7 @@ int _cmd_mapset(int argc, char **argv)
 		return 1;
 	}
 
-	MAPSET = filename;
+	strncpy(MAPSET, filename, sizeof(MAPSET));
 
 	console_printf("mapset changed to \"%s\"", MAPSET);
 

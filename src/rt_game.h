@@ -52,9 +52,10 @@ typedef struct
 	byte episode;
 	byte area;
 	byte version;
+	byte barrettSaveFmt;
 	byte picture[16000];
 	word mapcrc;
-	AlternateInformation info;
+	MapInformation info;
 } gamestorage_t;
 
 typedef struct

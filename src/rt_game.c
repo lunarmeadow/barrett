@@ -22,6 +22,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <stdio.h>
 #include <ctype.h>
 
+#include "m_misc.h"
 #include "rt_def.h"
 #include "rt_main.h"
 #include "rt_game.h"
@@ -4583,9 +4584,10 @@ bool SaveTheGame(int num, gamestorage_t* game)
 	memset(&game->info, 0, sizeof(game->info));
 
 	// todo: storefront scanning?
-	game->info.path = getcwd(0, 0);
-	game->info.file = MAPSET;
-	game->info.avail = false;
+	// game->info.path = getcwd(0, 0);
+
+	strncpy(game->info.file, MAPSET, 80);
+	strncpy(game->info.path, getcwd(0,0), MAX_PATH);
 
 	game->mapcrc = GetMapCRC(gamestate.mapon);
 
@@ -4909,21 +4911,22 @@ bool LoadTheGame(int num, gamestorage_t* game)
 	memcpy(game, bufptr, size);
 	bufptr += size;
 
-	if (game->version != ROTTVERSION)
+	if (game->barrettSaveFmt != BARRETT_SAVE_FORMAT)
 		return false;
 
+	// todo: swap with storefront path?
+	// game->info.path = getcwd(0, 0);
 
-	if(MAPSET != game->info.file)
-	{
-		// todo: swap with storefront path?
-		game->info.path = getcwd(0, 0);
-		MAPSET = game->info.file;
-	}
+	// if(M_FileCaseExists(game->info.file) == NULL)
+	// 	Error("can't find mapset %s!", game->info.file);
 
-	memcpy(&GameLevels, &game->info, sizeof(GameLevels));
+	memset(MAPSET, '\0', 80);
+	strncpy(MAPSET, game->info.file, sizeof(MAPSET));
 
 	gamestate.episode = game->episode;
 	gamestate.mapon = game->area;
+
+	memcpy(&GameLevels, &game->info, sizeof(GameLevels));
 
 	// printf("LOAD PATH: %s \n", game->info.path);
 	// printf("LOAD FILENAME: %s \n", game->info.file);
