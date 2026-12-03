@@ -1199,9 +1199,13 @@ void ScanForSavedGames()
 
 void SetUpControlPanel(void)
 {
-	int i;
+	int i, i2;
 	int j;
+	int oR, oG, oB;
 	byte* b;
+	byte* b2;
+	byte* b3;
+	byte* b4;
 	byte* s;
 
 	int Xres = 640;
@@ -1234,6 +1238,9 @@ void SetUpControlPanel(void)
 	// walk framebuffer in those increments for image
 	int Xstep = FRAMEBUFFERWIDTH / 160;
 	int Ystep = FRAMEBUFFERHEIGHT / 100;
+
+	int xHalfStep = Xstep >> 1;
+	int yHalfStep = Ystep >> 1;
 	int rowByte = FRAMEBUFFERWIDTH * Ystep;
 
 	// find top-left offset to center screen contents
@@ -1241,13 +1248,40 @@ void SetUpControlPanel(void)
 	int Xoff = (FRAMEBUFFERWIDTH % 160) / 2;
 	int Yoff = (FRAMEBUFFERHEIGHT % 100) / 2;
 	b = (byte*)(bufferofs + (Xoff + (FRAMEBUFFERWIDTH * Yoff)));
+	b2 = (byte*)(bufferofs + (Xoff + (FRAMEBUFFERWIDTH * Yoff)));
+
+	uint8_t palette[768];
+	VL_GetPalette(palette);
 
 	for (i = 0; i < FRAMEBUFFERWIDTH; i += Xstep)
 	{
+		// shitty MSAA
+
+		// top left
 		b = (byte*)bufferofs + i;
-		for (j = 0; j < 100; j++, s++, b += rowByte)
+
+		// top right
+		b2 = (byte*)bufferofs + i + (Xstep >> 1);
+
+		// bottom left
+		b3 = (byte*)bufferofs + i * yHalfStep;
+
+		// bottom right
+		b4 = (byte*)bufferofs + (Xstep >> 1) + i * yHalfStep;
+
+		for (j = 0; j < 100; j++, s++, b += rowByte, b2 += rowByte)
 		{
-			*s = *b;
+			uint8_t* s1 = &palette[*b * 3];
+			uint8_t* s2 = &palette[*b2 * 3];
+			uint8_t* s3 = &palette[*b3 * 3];
+			uint8_t* s4 = &palette[*b4 * 3];
+
+			oR = (s1[0] + s2[0] + s3[0] + s4[0]) / 2;
+			oG = (s1[1] + s2[1] + s3[1] + s4[1]) / 2;
+			oB = (s1[2] + s2[2] + s3[2] + s4[2]) / 2;
+
+			uint8_t col = BestColor(oR, oG, oB, palette);
+			*s = col;
 		}
 	}
 
@@ -3059,7 +3093,7 @@ void QuickSaveGame(void)
 {
 	int i;
 	int j;
-	byte* b;
+	byte* sampleStart;
 	byte* s;
 	int which;
 	gamestorage_t game;
@@ -3083,9 +3117,9 @@ void QuickSaveGame(void)
 	s = &game.picture[0];
 	for (i = 0; i < 320; i += 2)
 	{
-		b = (byte*)bufferofs + i;
-		for (j = 0; j < 100; j++, s++, b += (FRAMEBUFFERWIDTH << 1))
-			*s = *b;
+		sampleStart = (byte*)bufferofs + i;
+		for (j = 0; j < 100; j++, s++, sampleStart += (FRAMEBUFFERWIDTH << 1))
+			*s = *sampleStart;
 	}
 
 	ScanForSavedGames();
