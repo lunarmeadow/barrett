@@ -1444,8 +1444,10 @@ void DoCheatCode(int which)
 
 int DoCheatCodeString(char *which)
 {
-	int i, l, c;
+	int i = 0, l = 0, c = 0;
 	char code[15];
+
+	memset(code, '\0', sizeof(code));
 
 	/* reverse string into temp buffer */
 	c = 0;
@@ -1457,6 +1459,7 @@ int DoCheatCodeString(char *which)
 		code[c++] = toupper(which[l]);
 	}
 
+	printf("%s", code);
 	/* iterate over all codes */
 	for (i = 0; i < MAXCODES; i++)
 	{
@@ -1521,10 +1524,10 @@ void CheckDebug(void)
 	int which;
 	if (DebugOk == false)
 	{
-		// CheckCode(0); // Check for Debug switch only
-		// CheckCode(1); // Check for Debug switch only
-		// CheckCode(2); // Check for Slacker pack
-		// CheckCode(3); // Check for Slacker pack
+		CheckCode(0); // Check for Debug switch only
+		CheckCode(1); // Check for Debug switch only
+		CheckCode(2); // Check for Slacker pack
+		CheckCode(3); // Check for Slacker pack
 	}
 	else
 	{
@@ -1534,13 +1537,13 @@ void CheckDebug(void)
 		}
 		else if (demorecord == true)
 		{
-			// CheckCode(DEMORECORD);
-			// CheckCode(DEMOEND);
+			CheckCode(DEMORECORD);
+			CheckCode(DEMOEND);
 		}
 		else
 		{
-			//for (which = 0; which < MAXCODES; which++) // Check all debug codes
-				//  CheckCode(which);
+			for (which = 0; which < MAXCODES; which++) // Check all debug codes
+				CheckCode(which);
 		}
 	}
 }

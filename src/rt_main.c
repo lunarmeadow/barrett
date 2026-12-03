@@ -1999,7 +1999,7 @@ fromloadedgame:
 				MU_StartSong(song_level);
 				MU_RestoreSongPosition();
 			}
-			
+
 			if (playstate == ex_stillplaying)
 			{
 				SetupScreen(true);
