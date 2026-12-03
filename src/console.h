@@ -135,7 +135,7 @@ typedef struct cmd {
 #define CONSOLE_INPUT_H (CONSOLE_FONT_H)
 
 /* number of lines to be tracked is double the amount that can be displayed */
-#define CONSOLE_NUM_LINES ((CONSOLE_BOX_H / CONSOLE_FONT_H - 1) * 2)
+#define CONSOLE_NUM_LINES ((CONSOLE_BOX_H / CONSOLE_FONT_H - 1) * 8)
 
 /* line position macros */
 #define CONSOLE_LINE_X (CONSOLE_BOX_X + 1)
