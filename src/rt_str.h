@@ -80,6 +80,8 @@ void US_CPrint(const char* s);
 
 bool US_LineInput(int x, int y, char* buf, const char* def, bool escok,
 					 int maxchars, int maxwidth, int color);
+bool US_ConsoleInput(int x, int y, char* buf, const char* def, bool escok,
+					 int maxchars, int maxwidth, int color);
 bool US_lineinput(int x, int y, char* buf, const char* def, bool escok,
 					 int maxchars, int maxwidth, int color);
 int CalibrateJoystick(void);

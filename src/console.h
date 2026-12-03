@@ -208,6 +208,11 @@ void cmdlib_init(void);
 /* shutdown cmdlib */
 void cmdlib_quit(void);
 
+/* set scrollback */
+void console_increment_scrollback(bool pageWise);
+void console_decrement_scrollback(bool pageWise);
+void console_reset_scrollback();
+
 /* initialize developer console */
 bool console_init(void);
 

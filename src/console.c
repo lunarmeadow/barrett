@@ -680,8 +680,57 @@ static struct {
 	int num_lines;
 } console;
 
+// skip blank line
+static int scrollback = 1;
+
 /* global variables */
 bool console_should_close = false;
+
+void console_increment_scrollback(bool pageWise)
+{
+	// temp
+	int calcLines = 1;
+
+	// page or arrow
+	if(pageWise)
+		calcLines = scrollback + CONSOLE_NUM_LINES;
+	else
+		calcLines = scrollback + 1;
+
+	// clamp scrollback
+	if(scrollback < 1)
+		scrollback = 1;
+	else if(scrollback > console.num_lines)
+		scrollback = console.num_lines;
+	else 
+		scrollback = calcLines;
+}
+
+void console_decrement_scrollback(bool pageWise)
+{
+	// temp
+	int calcLines = 1;
+
+	// page or arrow
+	if(pageWise)
+		calcLines = scrollback - CONSOLE_NUM_LINES;
+	else
+		calcLines = scrollback - 1;
+
+	// clamp scrollback
+	if(scrollback < 1)
+		scrollback = 1;
+	else if(scrollback > console.num_lines)
+		scrollback = console.num_lines;
+	else 
+		scrollback = calcLines;
+}
+
+void console_reset_scrollback()
+{
+	// skip blank line
+	scrollback = 1;
+}
 
 /* push up console lines buffer with new pointer */
 static void console_push_line(char *ptr)
@@ -936,9 +985,15 @@ void console_draw(void)
 	x = CONSOLE_LINE_X;
 	y = CONSOLE_LINE_Y;
 
+	if(scrollback < 1)
+		scrollback = 1;
+	if(scrollback > console.num_lines)
+		scrollback = console.num_lines;
+
 	/* draw text */
-	for (i = console.num_lines; i >= 0; i--)
+	for (i = (console.num_lines - scrollback); i >= 0; i--)
 	{
+		// printf("%d scrollback\n", scrollback);
 		/* handle null lines */
 		if (console.lines[i] == NULL)
 			continue;
@@ -946,7 +1001,7 @@ void console_draw(void)
 			continue;
 
 		/* gone offscreen */
-		if (y < CONSOLE_BOX_Y)
+		if (y < CONSOLE_BOX_Y || y > (CONSOLE_BOX_Y + CONSOLE_BOX_H))
 			break;
 
 		/* draw line */

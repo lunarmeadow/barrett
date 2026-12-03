@@ -1545,7 +1545,7 @@ void CP_Console(void)
 	WaitKeyUp();
 
 	/* process user input */
-	while (US_LineInput(CONSOLE_INPUT_X, CONSOLE_INPUT_Y, input, NULL, true, sizeof(input) - 1, CONSOLE_INPUT_W, 0))
+	while (US_ConsoleInput(CONSOLE_INPUT_X, CONSOLE_INPUT_Y, input, NULL, true, sizeof(input) - 1, CONSOLE_INPUT_W, 0))
 	{
 		console_evaluate(input);
 		console_draw();
