@@ -1459,7 +1459,6 @@ int DoCheatCodeString(char *which)
 		code[c++] = toupper(which[l]);
 	}
 
-	printf("%s", code);
 	/* iterate over all codes */
 	for (i = 0; i < MAXCODES; i++)
 	{
