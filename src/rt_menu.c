@@ -1517,7 +1517,7 @@ void ControlPanel(byte scancode)
 void CP_Console(void)
 {
 	/* console input buffer */
-	static char input[256];
+	static char input[20];
 	int i;
 
 	/* set alternate menu buf for flipping */
