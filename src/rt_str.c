@@ -995,7 +995,7 @@ bool US_ConsoleInput(int x, int y, char* buf, const char* def, bool escok,
 			break;
 
 		case sc_UpArrow:
-			MN_PlayMenuSnd(SD_MOVECURSORSND);
+			MN_PlayMenuSnd(SD_SELECTSND);
 			console_increment_scrollback(false);
 			Keyboard[sc_UpArrow] = 0;
 			lastkey = key_None;
@@ -1003,7 +1003,7 @@ bool US_ConsoleInput(int x, int y, char* buf, const char* def, bool escok,
 			console_draw();
 			break;
 		case sc_DownArrow:
-			MN_PlayMenuSnd(SD_MOVECURSORSND);
+			MN_PlayMenuSnd(SD_SELECTSND);
 			console_decrement_scrollback(false);
 			Keyboard[sc_DownArrow] = 0;
 			lastkey = key_None;
@@ -1011,7 +1011,7 @@ bool US_ConsoleInput(int x, int y, char* buf, const char* def, bool escok,
 			console_draw();
 			break;
 		case sc_PgUp:
-			MN_PlayMenuSnd(SD_MOVECURSORSND);
+			MN_PlayMenuSnd(SD_SELECTSND);
 			console_increment_scrollback(true);
 			Keyboard[sc_PgUp] = 0;
 			lastkey = key_None;
@@ -1019,7 +1019,7 @@ bool US_ConsoleInput(int x, int y, char* buf, const char* def, bool escok,
 			console_draw();
 			break;
 		case sc_PgDn:
-			MN_PlayMenuSnd(SD_MOVECURSORSND);
+			MN_PlayMenuSnd(SD_SELECTSND);
 			console_decrement_scrollback(true);
 			Keyboard[sc_PgDn] = 0;
 			lastkey = key_None;
