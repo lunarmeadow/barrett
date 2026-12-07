@@ -1242,43 +1242,43 @@ void SetUpControlPanel(void)
 	int xHalfStep = Xstep >> 1;
 	int yHalfStep = Ystep >> 1;
 	int rowByte = FRAMEBUFFERWIDTH * Ystep;
+	int rowHalfByte = FRAMEBUFFERWIDTH * yHalfStep;
 
 	// find top-left offset to center screen contents
 	// bc previous operation has to round the step boundary
 	int Xoff = (FRAMEBUFFERWIDTH % 160) / 2;
 	int Yoff = (FRAMEBUFFERHEIGHT % 100) / 2;
 	b = (byte*)(bufferofs + (Xoff + (FRAMEBUFFERWIDTH * Yoff)));
-	b2 = (byte*)(bufferofs + (Xoff + (FRAMEBUFFERWIDTH * Yoff)));
 
 	uint8_t palette[768];
 	VL_GetPalette(palette);
 
 	for (i = 0; i < FRAMEBUFFERWIDTH; i += Xstep)
 	{
-		// shitty MSAA
-
 		// top left
 		b = (byte*)bufferofs + i;
 
-		// top right
-		b2 = (byte*)bufferofs + i + (Xstep >> 1);
-
-		// bottom left
-		b3 = (byte*)bufferofs + i * yHalfStep;
-
-		// bottom right
-		b4 = (byte*)bufferofs + (Xstep >> 1) + i * yHalfStep;
-
-		for (j = 0; j < 100; j++, s++, b += rowByte, b2 += rowByte)
+		for (j = 0; j < 100; j++, s++, b += rowByte)
 		{
+			// recalculate sample points
+
+			// top right
+			b2 = b + xHalfStep;
+
+			// bottom left
+			b3 = b + rowHalfByte;
+
+			// bottom right
+			b4 = b3 + yHalfStep;
+
 			uint8_t* s1 = &palette[*b * 3];
 			uint8_t* s2 = &palette[*b2 * 3];
 			uint8_t* s3 = &palette[*b3 * 3];
 			uint8_t* s4 = &palette[*b4 * 3];
 
-			oR = (s1[0] + s2[0] + s3[0] + s4[0]) / 2;
-			oG = (s1[1] + s2[1] + s3[1] + s4[1]) / 2;
-			oB = (s1[2] + s2[2] + s3[2] + s4[2]) / 2;
+			oR = (int)round((s1[0] + s2[0] + s3[0] + s4[0]) / 4.0f);
+			oG = (int)round((s1[1] + s2[1] + s3[1] + s4[1]) / 4.0f);
+			oB = (int)round((s1[2] + s2[2] + s3[2] + s4[2]) / 4.0f);
 
 			uint8_t col = BestColor(oR, oG, oB, palette);
 			*s = col;
