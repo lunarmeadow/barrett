@@ -1269,7 +1269,7 @@ void SetUpControlPanel(void)
 			b3 = b + rowHalfByte;
 
 			// bottom right
-			b4 = b3 + yHalfStep;
+			b4 = b3 + xHalfStep;
 
 			uint8_t* s1 = &palette[*b * 3];
 			uint8_t* s2 = &palette[*b2 * 3];
