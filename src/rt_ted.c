@@ -102,7 +102,7 @@ char LevelName[80];
 static cache_t* cachelist;
 static word cacheindex;
 static bool CachingStarted = false;
-char* MAPSET;
+char MAPSET[80];
 char* BATTMAPS;
 
 static char NormalWeaponTiles[10] = {46, 48, 49, 50, 51, 52, 53, 54, 55, 56};
@@ -1669,6 +1669,8 @@ void GetMapFileName(char* filename)
 void GetMapFilePath (char* filename, size_t n)
 {
 	const char *src;
+
+	printf("%s\n", MAPSET);
 
 	if (BATTLEMODE && BattleLevels.avail == true)
 		src = BattleLevels.file;
