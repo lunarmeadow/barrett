@@ -448,6 +448,7 @@ void ResetPlayerstate(playertype* pstate)
 	MISCVARS->NET_IN_FLIGHT = 0;
 	pstate->weaponuptics = 0;
 	pstate->weapondowntics = 0;
+	pstate->guntarget = NULL;
 	if ((insetupgame == false) || NewGame)
 		pstate->health = MaxHitpointsForCharacter(pstate);
 	pstate->keys = 0;

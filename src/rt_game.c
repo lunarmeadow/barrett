@@ -22,6 +22,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <stdio.h>
 #include <ctype.h>
 
+#include "m_misc.h"
 #include "rt_def.h"
 #include "rt_main.h"
 #include "rt_game.h"
@@ -4580,16 +4581,26 @@ bool SaveTheGame(int num, gamestorage_t* game)
 	//
 	// Save Alternate Game Level information for reloading game
 	//
-	memset(&game->info, 0, sizeof(game->info));
-	if (GameLevels.avail == true)
-	{
-		game->info.path = GameLevels.path;
-		game->info.file = GameLevels.file;
-		game->info.avail = true;
-	}
+	// memset(&game->info, 0, sizeof(game->info));
+
+	// todo: storefront scanning?
+	// game->info.path = getcwd(0, 0);
+
+	strncpy(game->mapfile, MAPSET, 80);
+	// strncpy(game->info.path, getcwd(0,0), MAX_PATH);
 
 	game->mapcrc = GetMapCRC(gamestate.mapon);
 
+	// set barrett version save was made with
+	game->barrett_minor = BARRETTMINORVERSION;
+	game->barrett_major = BARRETTMAJORVERSION;
+	game->barrett_patch = BARRETTPATCHVERSION;
+
+	// magic to detect new header
+	game->newHeader = BARRETTSAVEMAGIC;
+
+	strncpy(game->barrett_lifecycle, BARRETTLIFECYCLE, sizeof(game->barrett_lifecycle));
+	
 	// Create the proper file name
 
 	itoa(num, &loadname[7], 16);
@@ -4910,19 +4921,22 @@ bool LoadTheGame(int num, gamestorage_t* game)
 	memcpy(game, bufptr, size);
 	bufptr += size;
 
-	if (game->version != ROTTVERSION)
+	if (game->version < BARRETT_SAVE_FORMAT)
 		return false;
 
-	//Fix for crash when loading a save on a custom map pack
-	if (GameLevels.avail)
-	{
-		memcpy(&game->info.file, &GameLevels.file, sizeof(GameLevels.file));
-		game->info.path = getcwd(0, 0);
-	}
-	memcpy(&GameLevels, &game->info, sizeof(GameLevels));
+	// todo: swap with storefront path?
+	// game->info.path = getcwd(0, 0);
+
+	// if(M_FileCaseExists(game->info.file) == NULL)
+	// 	Error("can't find mapset %s!", game->info.file);
+
+	memset(MAPSET, '\0', 80);
+	strncpy(MAPSET, game->mapfile, sizeof(MAPSET));
 
 	gamestate.episode = game->episode;
 	gamestate.mapon = game->area;
+
+	// memcpy(&GameLevels, &game->info, sizeof(GameLevels));
 
 	// printf("LOAD PATH: %s \n", game->info.path);
 	// printf("LOAD FILENAME: %s \n", game->info.file);

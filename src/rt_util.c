@@ -661,7 +661,6 @@ void *safe_realloc(void *ptr, size_t size)
 	return new_ptr;
 }
 
-
 /*
 ==============
 =

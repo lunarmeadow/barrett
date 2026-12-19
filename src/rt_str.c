@@ -31,6 +31,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include <string.h>
 #include <ctype.h>
+#include "console.h"
 #include "rt_def.h"
 #include "rt_menu.h"
 #include "rt_util.h"
@@ -756,6 +757,7 @@ bool US_LineInput(int x, int y, char* buf, const char* def, bool escok,
 			MN_PlayMenuSnd(SD_SELECTSND);
 			break;
 
+		case sc_Tilde:
 		case sc_Escape:
 			if (escok)
 			{
@@ -802,6 +804,317 @@ bool US_LineInput(int x, int y, char* buf, const char* def, bool escok,
 		case sc_DownArrow:
 		case sc_PgUp:
 		case sc_PgDn:
+		case sc_Insert:
+			lastkey = key_None;
+			break;
+		}
+
+		//      if (GameEscaped==true)
+		//         PauseLoop ();
+
+		if (lastkey)
+		{
+			len = strlen(s);
+			USL_MeasureString(s, &w, &h, CurrentFont);
+
+			if (isprint(lastkey) && (len < MaxString - 1) &&
+				((!maxchars) || (len < maxchars)) &&
+				((!maxwidth) || ((w + 2) < (maxwidth - cursorwidth - 2))))
+			{
+				int ls;
+				int rs;
+
+				for (i = len + 1; i > cursor; i--)
+					s[i] = s[i - 1];
+				s[cursor++] = lastkey;
+				redraw = true;
+
+				ls = Keyboard[sc_LShift];
+				rs = Keyboard[sc_RShift];
+				memset((void*)Keyboard, 0,
+					   127 * sizeof(int)); // Clear printable keys
+				Keyboard[sc_LShift] = ls;
+				Keyboard[sc_RShift] = rs;
+
+				MN_PlayMenuSnd(SD_MOVECURSORSND);
+			}
+		}
+
+		//      if (GameEscaped==true)
+		//         PauseLoop ();
+
+		if (redraw)
+		{
+			if (color)
+				VWB_Bar(x, y, BKw, BKh, color);
+			else
+				EraseMenuBufRegion(x, y, BKw, BKh);
+
+			strcpy(olds, s);
+
+			px = x;
+			py = y;
+			if (color)
+				USL_DrawString(s);
+			else
+				DrawMenuBufPropString(px, py, s);
+			px = x;
+			py = y;
+
+			redraw = false;
+		}
+
+		if (cursormoved)
+		{
+			cursorvis = false;
+			lasttime = GetCachedTic() - VBLCOUNTER;
+
+			cursormoved = false;
+		}
+		if (GetCachedTic() - lasttime > VBLCOUNTER / 2)
+		{
+			lasttime = GetCachedTic();
+
+			cursorvis ^= true;
+		}
+		if (cursorvis)
+			USL_XORICursor(x, y, s, cursor, color);
+
+		//      if (GameEscaped==true)
+		//         PauseLoop ();
+
+		if (color)
+			VW_UpdateScreen();
+		else
+			RefreshMenuBuf(0);
+	}
+
+	if (cursorvis)
+		USL_XORICursor(x, y, s, cursor, color);
+
+	if (!result)
+	{
+		px = x;
+		py = y;
+		if (color)
+			USL_DrawString(olds);
+		else
+			DrawMenuBufPropString(px, py, olds);
+	}
+
+	//   if (GameEscaped==true)
+	//      PauseLoop ();
+
+	if (color)
+		VW_UpdateScreen();
+	else
+		RefreshMenuBuf(0);
+
+	IN_ClearKeyboardQueue();
+	return (result);
+}
+
+// US_ConsoleInput()
+
+bool US_ConsoleInput(int x, int y, char* buf, const char* def, bool escok,
+					 int maxchars, int maxwidth, int color)
+{
+	bool redraw, cursorvis, cursormoved, done, result = false;
+	char s[MaxString], olds[MaxString];
+	int i, cursor, w, h, len;
+
+	int lasttime;
+
+	int lastkey;
+	int cursorwidth;
+
+	cursorwidth = CurrentFont->width[80 - 31];
+
+	memset(s, 0, MaxString);
+	memset(olds, 0, MaxString);
+	IN_ClearKeyboardQueue();
+
+	BKw = maxwidth;
+	BKh = CurrentFont->height;
+
+	if (def)
+		strcpy(s, def);
+	else
+		*s = '\0';
+
+	*olds = '\0';
+
+	cursor = strlen(s);
+	cursormoved = redraw = true;
+	cursorvis = done = false;
+
+	lasttime = GetCachedTic();
+
+	lastkey = getASCII();
+
+	while (!done)
+	{
+		//      if (GameEscaped==true)
+		//         PauseLoop ();
+
+		IN_PumpEvents();
+
+		if (cursorvis)
+			USL_XORICursor(x, y, s, cursor, color);
+
+		LastScan = IN_InputUpdateKeyboard();
+		if (Keyboard[sc_LShift] || Keyboard[sc_RShift])
+			lastkey = ShiftNames[LastScan];
+		else
+			lastkey = ASCIINames[LastScan];
+
+		switch (LastScan)
+		{
+		case sc_LeftArrow:
+
+			if (cursor)
+			{
+				cursor--;
+				cursormoved = true;
+				MN_PlayMenuSnd(SD_MOVECURSORSND);
+			}
+			lastkey = key_None;
+			Keyboard[sc_LeftArrow] = 0;
+			break;
+
+		case sc_RightArrow:
+
+			if (s[cursor])
+			{
+				cursor++;
+				cursormoved = true;
+				MN_PlayMenuSnd(SD_MOVECURSORSND);
+			}
+			lastkey = key_None;
+			Keyboard[sc_RightArrow] = 0;
+			break;
+
+		case sc_Tab:
+			MN_PlayMenuSnd(SD_SELECTSND);
+			strcpy(s, (char*)lastLine);
+			cursor = strlen(s);
+
+			Keyboard[sc_Tab] = 0;
+			lastkey = key_None;
+			redraw = true;
+
+			console_draw();
+			break;
+
+		case sc_UpArrow:
+			MN_PlayMenuSnd(SD_SELECTSND);
+			console_increment_scrollback(false);
+			Keyboard[sc_UpArrow] = 0;
+			lastkey = key_None;
+			redraw = true;
+			console_draw();
+			break;
+		case sc_DownArrow:
+			MN_PlayMenuSnd(SD_SELECTSND);
+			console_decrement_scrollback(false);
+			Keyboard[sc_DownArrow] = 0;
+			lastkey = key_None;
+			redraw = true;
+			console_draw();
+			break;
+		case sc_PgUp:
+			MN_PlayMenuSnd(SD_SELECTSND);
+			console_increment_scrollback(true);
+			Keyboard[sc_PgUp] = 0;
+			lastkey = key_None;
+			redraw = true;
+			console_draw();
+			break;
+		case sc_PgDn:
+			MN_PlayMenuSnd(SD_SELECTSND);
+			console_decrement_scrollback(true);
+			Keyboard[sc_PgDn] = 0;
+			lastkey = key_None;
+			redraw = true;
+			console_draw();
+			break;
+
+		case sc_Home:
+
+			if (cursor)
+			{
+				cursor = 0;
+				cursormoved = true;
+				MN_PlayMenuSnd(SD_MOVECURSORSND);
+			}
+			Keyboard[sc_Home] = 0;
+			lastkey = key_None;
+			break;
+
+		case sc_End:
+
+			if (cursor != (int)strlen(s))
+			{
+				cursor = strlen(s);
+				cursormoved = true;
+				MN_PlayMenuSnd(SD_MOVECURSORSND);
+			}
+			lastkey = key_None;
+			Keyboard[sc_End] = 0;
+			break;
+
+		case sc_Return:
+			strcpy(buf, s);
+			console_reset_scrollback();
+			done = true;
+			result = true;
+			lastkey = key_None;
+			MN_PlayMenuSnd(SD_SELECTSND);
+			break;
+
+		case sc_Tilde:
+		case sc_Escape:
+			if (escok)
+			{
+				done = true;
+				result = false;
+				MN_PlayMenuSnd(SD_ESCPRESSEDSND);
+			}
+			lastkey = key_None;
+			break;
+
+		case sc_BackSpace:
+
+			if (cursor)
+			{
+				strcpy(s + cursor - 1, s + cursor);
+
+				cursor--;
+				redraw = true;
+				cursormoved = true;
+				MN_PlayMenuSnd(SD_MOVECURSORSND);
+			}
+			lastkey = key_None;
+			Keyboard[sc_BackSpace] = 0;
+			IN_ClearKeyboardQueue();
+			break;
+
+		case sc_Delete:
+
+			if (s[cursor])
+			{
+				strcpy(s + cursor, s + cursor + 1);
+				
+				redraw = true;
+				cursormoved = true;
+				MN_PlayMenuSnd(SD_MOVECURSORSND);
+			}
+			lastkey = key_None;
+			Keyboard[sc_Delete] = 0;
+			IN_ClearKeyboardQueue();
+			break;
+
+		case 0x4c: // Keypad 5
 		case sc_Insert:
 			lastkey = key_None;
 			break;

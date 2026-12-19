@@ -51,10 +51,18 @@ typedef struct
 	char message[30];
 	byte episode;
 	byte area;
-	byte version;
+	byte version; // orig rott version + barrett save format
+
+	// e.g. v1.0.0-release
+	byte barrett_major;
+	byte barrett_minor;
+	byte barrett_patch;
+	char barrett_lifecycle[8];
+	longword newHeader;
+
 	byte picture[16000];
 	word mapcrc;
-	AlternateInformation info;
+	char mapfile[80];	
 } gamestorage_t;
 
 typedef struct

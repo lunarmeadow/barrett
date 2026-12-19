@@ -754,6 +754,7 @@ void IN_Startup(void)
 	Insert(scancodes, SDLK_F12, sc_F12);
 	Insert(scancodes, SDLK_NUMLOCKCLEAR, 0x45);
 	Insert(scancodes, SDLK_SCROLLLOCK, 0x46);
+	Insert(scancodes, SDLK_BACKQUOTE, sc_Tilde);
 
 	Insert(scancodes, SDLK_MINUS, sc_Minus);
 

@@ -70,6 +70,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "rt_msg.h"
 #include "rt_net.h"
 #include "rt_scale.h"
+#include "console.h"
 
 #include "rt_battl.h"
 #include "develop.h"
@@ -522,10 +523,10 @@ CP_MenuNames ControlMMenuNames[] = {
 	"VISUAL OPTIONS",	"CONTROLS",		  "USER OPTIONS",
 	"EXT USER OPTIONS", // bna added
 	"EXT GAME OPTIONS", // added by LT
-	"MUSIC VOLUME",		"SOUND FX VOLUME"
+	"MUSIC VOLUME",		"SOUND FX VOLUME", "LUDICROUS CONSOLE"
 
 };
-CP_iteminfo ControlMItems = {32,		  48 - 8, 7, 0, 32, ControlMMenuNames,
+CP_iteminfo ControlMItems = {32,		  24, 8, 0, 32, ControlMMenuNames,
 							 mn_largefont}; // bna added
 // CP_iteminfo ControlMItems = {32, 48, 4, 0, 32, ControlMMenuNames,
 // mn_largefont };
@@ -537,7 +538,8 @@ CP_itemtype ControlMMenu[] = {
 	{1, "euopt\0", 'E', (menuptr)CP_ExtOptionsMenu}, // bna added
 	{1, "eaopt\0", 'A', (menuptr)CP_ExtGameOptionsMenu},
 	{1, "muvolumn\0", 'M', (menuptr)MusicVolume},
-	{1, "fxvolumn\0", 'S', (menuptr)FXVolume}};
+	{1, "fxvolumn\0", 'S', (menuptr)FXVolume},
+	{ 1, "console\0", 'L', (menuptr)CP_Console }};
 
 CP_MenuNames OptionsNames[] = {
 	"AUTO DETAIL ADJUST", "LIGHT DIMINISHING",	"BOBBIN'",
@@ -891,6 +893,8 @@ static void ShowCursor(CP_iteminfo* item_i, CP_itemtype* items, int x, int* y,
 void CP_DrawSelectedGame(int w);
 int HandleMenu(CP_iteminfo* item_i, CP_itemtype* items, void (*routine)(int w));
 void DrawStoredGame(byte* pic, int episode, int area);
+void DrawStoredGameLevelset(byte* pic, int episode, int area, char* levelset);
+void DrawIncompatibleSave(gamestorage_t* game);
 void DrawCustomKeyboard(void);
 void DrawBattleModeName(int which);
 void DrawBattleModeDescription(int w);
@@ -1196,9 +1200,13 @@ void ScanForSavedGames()
 
 void SetUpControlPanel(void)
 {
-	int i;
+	int i, i2;
 	int j;
+	int oR, oG, oB;
 	byte* b;
+	byte* b2;
+	byte* b3;
+	byte* b4;
 	byte* s;
 
 	int Xres = 640;
@@ -1231,7 +1239,11 @@ void SetUpControlPanel(void)
 	// walk framebuffer in those increments for image
 	int Xstep = FRAMEBUFFERWIDTH / 160;
 	int Ystep = FRAMEBUFFERHEIGHT / 100;
+
+	int xHalfStep = Xstep >> 1;
+	int yHalfStep = Ystep >> 1;
 	int rowByte = FRAMEBUFFERWIDTH * Ystep;
+	int rowHalfByte = FRAMEBUFFERWIDTH * yHalfStep;
 
 	// find top-left offset to center screen contents
 	// bc previous operation has to round the step boundary
@@ -1239,12 +1251,38 @@ void SetUpControlPanel(void)
 	int Yoff = (FRAMEBUFFERHEIGHT % 100) / 2;
 	b = (byte*)(bufferofs + (Xoff + (FRAMEBUFFERWIDTH * Yoff)));
 
+	uint8_t palette[768];
+	VL_GetPalette(palette);
+
 	for (i = 0; i < FRAMEBUFFERWIDTH; i += Xstep)
 	{
+		// top left
 		b = (byte*)bufferofs + i;
+
 		for (j = 0; j < 100; j++, s++, b += rowByte)
 		{
-			*s = *b;
+			// recalculate sample points
+
+			// top right
+			b2 = b + xHalfStep;
+
+			// bottom left
+			b3 = b + rowHalfByte;
+
+			// bottom right
+			b4 = b3 + xHalfStep;
+
+			uint8_t* s1 = &palette[*b * 3];
+			uint8_t* s2 = &palette[*b2 * 3];
+			uint8_t* s3 = &palette[*b3 * 3];
+			uint8_t* s4 = &palette[*b4 * 3];
+
+			oR = (int)round((s1[0] + s2[0] + s3[0] + s4[0]) / 4.0f);
+			oG = (int)round((s1[1] + s2[1] + s3[1] + s4[1]) / 4.0f);
+			oB = (int)round((s1[2] + s2[2] + s3[2] + s4[2]) / 4.0f);
+
+			uint8_t col = BestColor(oR, oG, oB, palette);
+			*s = col;
 		}
 	}
 
@@ -1387,6 +1425,7 @@ bool CP_CheckQuick(byte scancode)
 	{
 		switch (scancode)
 		{
+		case sc_Tilde:
 		case sc_Escape:
 		case sc_F1:
 		case sc_F2:
@@ -1412,8 +1451,9 @@ bool CP_CheckQuick(byte scancode)
 //
 //******************************************************************************
 void ControlPanel(byte scancode)
-
 {
+	bool was_in_console = false;
+
 	if (scancode == sc_Escape)
 	{
 		CP_MainMenu();
@@ -1473,6 +1513,12 @@ void ControlPanel(byte scancode)
 		Keyboard[sc_F10] = 0;
 		CP_Quit(-1);
 		break;
+	case sc_Tilde:
+		LastScan = 0;
+		Keyboard[sc_Tilde] = 0;
+		CP_Console();
+		was_in_console = true;
+		break;
 	}
 
 	if (playstate == ex_stillplaying)
@@ -1490,8 +1536,74 @@ void ControlPanel(byte scancode)
 		inmenu = false;
 	}
 
+	/* check if we were in console, and player didn't warp to another map */
+	if (playstate != ex_warped && was_in_console == true)
+	{
+		fizzlein = false;
+		DisableScreenStretch();
+	}
+
 	loadsavesound = false;
 }
+
+//******************************************************************************
+//
+// CP_Console
+//
+//******************************************************************************
+void CP_Console(void)
+{
+	/* console input buffer */
+	static char input[CONSOLE_MAX_WIDTH];
+	int i;
+
+	/* set alternate menu buf for flipping */
+	if (numdone || (!ingame) || (!inmenu))
+		SetAlternateMenuBuf();
+
+		
+	ClearMenuBuf();
+
+	/* draw console */
+	console_draw();
+
+	/* erase input line area */
+	EraseMenuBufRegion(CONSOLE_INPUT_X, CONSOLE_INPUT_Y, CONSOLE_INPUT_W, CONSOLE_INPUT_H);
+
+	/* set title */
+	SetMenuTitle("Ludicrous Console");
+
+	/* i don't really know what any of this does */
+	if ((!numdone) && ingame && inmenu)
+		RefreshMenuBuf(0);
+	else
+		FlipMenuBuf();
+
+	WaitKeyUp();
+
+	/* process user input */
+	while (US_ConsoleInput(CONSOLE_INPUT_X, CONSOLE_INPUT_Y, input, NULL, true, sizeof(input) - 1, CONSOLE_INPUT_W, 0))
+	{
+		console_evaluate(input);
+		console_draw();
+		if (console_should_close == true)
+			break;
+	}
+
+	/* reset */
+	console_should_close = false;
+
+	/* clear key input buffer */
+	IN_ClearKeysDown();
+
+	/* return to options menu */
+	if (numdone || (!ingame) || (!inmenu))
+		DrawControlMenu();
+
+	/* what? */
+	numdone++;
+}
+
 
 //******************************************************************************
 //
@@ -2734,7 +2846,10 @@ void CP_DrawSelectedGame(int w)
 	{
 		GetSavedHeader(w, &game);
 
-		DrawStoredGame(&game.picture[0], game.episode, game.area);
+		if(game.version < BARRETT_SAVE_FORMAT)
+			DrawIncompatibleSave(&game);
+		else
+			DrawStoredGameLevelset(&game.picture[0], game.episode, game.area, game.mapfile);
 	}
 	else
 		EraseMenuBufRegion(SaveGamePicX, SaveGamePicY, 160, 124);
@@ -2774,6 +2889,69 @@ void DrawStoredGame(byte* pic, int episode, int area)
 	CurrentFont = tinyfont;
 
 	DrawMenuBufPicture(SaveGamePicX, SaveGamePicY, pic, 160, 100);
+}
+
+void DrawStoredGameLevelset(byte* pic, int episode, int area, char* levelset)
+{
+char str[3];
+	int level;
+	byte* shape;
+
+	shape = W_CacheLumpNum(W_GetNumForName("newfnt1"), PU_CACHE, Cvt_font_t, 1);
+	newfont1 = (font_t*)shape;
+	CurrentFont = newfont1;
+	EraseMenuBufRegion(0, 115, 160, 32);
+
+	DrawMenuBufPropString(74, 120, "E");
+
+	itoa(episode, str, 10);
+	DrawMenuBufPropString(87, 120, str);
+
+	DrawMenuBufPropString(100, 120, "A");
+
+	if (episode > 1)
+		level = (area + 1) - ((episode - 1) << 3);
+	else
+		level = area + 1;
+
+	safe_ltoa(level, str, 10);
+	DrawMenuBufPropString(113, 120, str);
+
+	CurrentFont = tinyfont;
+	DrawMenuBufPropString(75, 135, levelset);
+	
+	DrawMenuBufPicture(SaveGamePicX, SaveGamePicY, pic, 160, 100);
+}
+
+void DrawIncompatibleSave(gamestorage_t* game)
+{
+	byte* shape;
+
+	shape = W_CacheLumpNum(W_GetNumForName("newfnt1"), PU_CACHE, Cvt_font_t, 1);
+	newfont1 = (font_t*)shape;
+	CurrentFont = newfont1;
+	EraseMenuBufRegion(0, 0, 180, 145);
+
+	DrawMenuBufPropString(25, 60, "Incompatible");
+	DrawMenuBufPropString(25,76, "Save File!");
+
+	CurrentFont = tinyfont;
+
+	if(game->newHeader == BARRETTSAVEMAGIC)
+	{
+		char verString[64];
+
+		snprintf(verString, sizeof(verString), "Save made with Barrett v%u.%u.%u-%s!", game->barrett_major, game->barrett_minor, game->barrett_patch, game->barrett_lifecycle);
+
+		DrawMenuBufPropString(25,91, "Use an older version of Barrett!");
+
+		DrawMenuBufPropString(25, 98, verString);
+	}
+	else
+	{
+		DrawMenuBufPropString(25,91, "This save was not made by Barrett,");
+		DrawMenuBufPropString(25, 98, "or was made by a very outdated version!");
+	}
 }
 
 //******************************************************************************
@@ -2916,7 +3094,7 @@ void QuickSaveGame(void)
 {
 	int i;
 	int j;
-	byte* b;
+	byte* sampleStart;
 	byte* s;
 	int which;
 	gamestorage_t game;
@@ -2940,9 +3118,9 @@ void QuickSaveGame(void)
 	s = &game.picture[0];
 	for (i = 0; i < 320; i += 2)
 	{
-		b = (byte*)bufferofs + i;
-		for (j = 0; j < 100; j++, s++, b += (FRAMEBUFFERWIDTH << 1))
-			*s = *b;
+		sampleStart = (byte*)bufferofs + i;
+		for (j = 0; j < 100; j++, s++, sampleStart += (FRAMEBUFFERWIDTH << 1))
+			*s = *sampleStart;
 	}
 
 	ScanForSavedGames();
@@ -2952,7 +3130,8 @@ void QuickSaveGame(void)
 	{
 		game.episode = gamestate.episode;
 		game.area = gamestate.mapon;
-		game.version = ROTTVERSION;
+		game.version = BARRETT_SAVE_FORMAT;
+		
 		strcpy(game.message, &SaveGameNames[which][0]);
 
 		if (SaveTheGame(which, &game) == true)
@@ -3062,7 +3241,7 @@ int CP_SaveGame(void)
 				memcpy(&game.picture[0], savedscreen, 16000);
 				game.episode = gamestate.episode;
 				game.area = gamestate.mapon;
-				game.version = ROTTVERSION;
+				game.version = BARRETT_SAVE_FORMAT;
 				strcpy(game.message, input);
 				strcpy(&SaveGameNames[which][0], input);
 
